@@ -1,0 +1,54 @@
+---
+// Schema.org "Restaurant" card for Google (JSON-LD, invisible to visitors).
+// Tells search engines what Clay is: name, address, map point, opening hours,
+// phone and social profiles. Keep it in sync with the Contact page.
+import { translations, localizedPath, type Language } from "../i18n";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const site = Astro.site ?? new URL("https://claybali.com");
+const absolute = (path: string) => new URL(path, site).href;
+
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "Restaurant",
+	"@id": absolute("/#restaurant"),
+	name: "Clay Restaurant",
+	description: t.metaHomeDescription,
+	url: absolute(localizedPath(lang)),
+	image: absolute("/video_hero_desktop_poster.webp"),
+	logo: absolute("/contact_logo_clay.svg"),
+	telephone: "+6285119349465",
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: "Jl. Sri Wedari No.11",
+		addressLocality: "Ubud",
+		addressRegion: "Bali",
+		addressCountry: "ID",
+	},
+	geo: {
+		"@type": "GeoCoordinates",
+		latitude: -8.4922025,
+		longitude: 115.2663789,
+	},
+	hasMap: "https://www.google.com/maps?cid=5983243672060748028",
+	openingHoursSpecification: [
+		{
+			"@type": "OpeningHoursSpecification",
+			dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+			opens: "17:00",
+			closes: "22:00",
+		},
+	],
+	sameAs: [
+		"https://www.instagram.com/clay.bali",
+		"https://www.facebook.com/1508219889037831",
+	],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
