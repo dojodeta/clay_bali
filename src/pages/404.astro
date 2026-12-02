@@ -1,0 +1,101 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page not found | Clay Bali" noindex>
+
+    <section class="not-found">
+
+        <div class="not-found__content">
+
+            <h1 class="not-found__code">404</h1>
+
+            <p class="not-found__text" data-i18n="notFoundText">Page not found</p>
+
+        </div>
+
+    </section>
+
+</Layout>
+
+<style is:global>
+    html,
+    body {
+        background-color: #3D1401;
+    }
+</style>
+
+<style>
+
+    /* Same look as the home screen: the first frame of the hero video as a still background. */
+    .not-found {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 3rem;
+        background: #3D1401 url("/video_hero_desktop_poster.webp") center / cover no-repeat;
+        overflow: hidden;
+    }
+
+    .not-found::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.35);
+        pointer-events: none;
+    }
+
+    .not-found__content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .not-found__code {
+        font-size: 16rem;
+        color: #FFF1D3;
+        text-transform: uppercase;
+        line-height: 1;
+        margin-bottom: 2rem;
+    }
+
+    .not-found__text {
+        color: #FFF1D3;
+        line-height: 1.5;
+            }
+
+
+
+
+    @media (max-width: 1440px) {
+
+        .not-found__code {
+            font-size: 14rem;
+        }
+
+        .not-found__text {
+            font-size: 1.5rem;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .not-found__code {
+            font-size: 11rem;
+        }
+
+        .not-found {
+            height: 100svh;
+            background-image: url("/video_hero_mobile_poster.webp");
+        }
+
+    }
+
+</style>

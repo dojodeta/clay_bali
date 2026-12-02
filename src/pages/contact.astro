@@ -28,11 +28,23 @@ const mapSrc = (lang: "en" | "id") =>
                         <h5 class="contact__title" data-i18n="contactContacts"></h5>
                         <div class="contact__item">
                             <h5>WhatsApp</h5>
-                            <span>+62 851 1934 9465</span>
+                            <span>
+                                <a
+                                href="https://wa.me/6285119349465"
+                                class="contact__link"
+                                target="_blank"
+                                rel="noopener noreferrer">+62 851 1934 9465</a>
+                            </span>
                         </div>
                         <div class="contact__item">
                             <h5 data-i18n="contactAddress"></h5>
-                            <span>Jl. Sri Wedari No.11, Ubud<br>Kabupaten Gianyar, Bali</span>
+                            <span>
+                                <a
+                                href="https://www.google.com/maps/dir/?api=1&destination=-8.4922025,115.2663789"
+                                class="contact__link"
+                                target="_blank"
+                                rel="noopener noreferrer">Jl. Sri Wedari No.11, Ubud<br>Kabupaten Gianyar, Bali</a>
+                            </span>
                         </div>
                         
                         <div class="contact__item contact__desktop-only">
@@ -123,7 +135,7 @@ const mapSrc = (lang: "en" | "id") =>
                             </a>
 
                             <a 
-                            href="https://www.instagram.com/clay.bali?stkn=Nzk5ZmV2am03enU=" class="contact__social"
+                            href="https://www.instagram.com/clay.bali" class="contact__social"
                             target="_blank"
                             rel="noopener noreferrer">
                                 <img src="/contact_icon/instagram.png" alt="Instagram">
@@ -260,7 +272,17 @@ const mapSrc = (lang: "en" | "id") =>
 
 
     .contact__desktop-only {
-        margin-top: auto;  
+        margin-top: auto;
+    }
+
+    .contact__link {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .contact__link:hover {
+        color: #fff;
     }
 
     .contact__map {

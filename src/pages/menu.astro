@@ -2,15 +2,25 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Menu | Clay Bali">
+<Layout title="Menu | Clay Bali" noindex>
 
     <section id="menu" class="menu">
 
-        <video class="hero__bg hero__bg--desktop" autoplay muted loop playsinline preload="auto">
+        <video
+            class="hero__bg hero__bg--desktop"
+            data-hero-video="(min-width: 769px)"
+            muted loop playsinline preload="none"
+            poster="/video_hero_desktop_poster.webp">
+            <source src="/video_hero_desktop_clay.webm" type="video/webm">
             <source src="/video_hero_desktop_clay.mp4" type="video/mp4">
         </video>
 
-        <video class="hero__bg hero__bg--mobile" autoplay muted loop playsinline preload="auto">
+        <video
+            class="hero__bg hero__bg--mobile"
+            data-hero-video="(max-width: 768px)"
+            muted loop playsinline preload="none"
+            poster="/video_hero_mobile_poster.webp">
+            <source src="/video_hero_mobile_clay.webm" type="video/webm">
             <source src="/video_hero_mobile_clay.mp4" type="video/mp4">
         </video>
 
@@ -24,14 +34,16 @@ import Layout from "../layouts/Layout.astro";
 
                 <div class="hero__socials">
                     <a
-                    href="#"
-                    aria-label="Facebook" 
+                    href="https://www.facebook.com/1508219889037831"
+                    aria-label="Facebook"
+                    target="_blank"
+                    rel="noopener noreferrer" 
                     >
                         <img src="/facebook_icon_clay.svg" alt="" />
                     </a>
 
                     <a 
-                    href="https://www.instagram.com/clay.bali?stkn=Nzk5ZmV2am03enU=" 
+                    href="https://www.instagram.com/clay.bali" 
                     aria-label="Instagram" 
                     target="_blank">
                         <img src="/instagram_icon_clay.svg" alt="" />
@@ -270,3 +282,7 @@ import Layout from "../layouts/Layout.astro";
 
 
 </Layout>
+
+<script>
+    import "../scripts/hero-video";
+</script>

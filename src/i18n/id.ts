@@ -32,4 +32,7 @@ export default {
 	collabText: "Sebagai member Gymnasium, nikmati diskon spesial di Restoran Clay.",
 	collabShow: "Tunjukkan layar ini kepada pelayan Anda",
 	collabNote: "Tidak dapat digabungkan dengan promo lainnya",
+
+	// 404
+	notFoundText: "Halaman tidak ditemukan",
 };

@@ -33,4 +33,6 @@ export default {
 	collabShow: "Show this screen to your waiter",
 	collabNote: "Cannot be combined with other offers",
 
+	// 404
+	notFoundText: "Page not found",
 };
