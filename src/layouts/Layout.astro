@@ -3,11 +3,44 @@ import "../styles/reset.css";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import {
+	translations,
+	languageCodes,
+	defaultLanguage,
+	localizedPath,
+	pagePathFromUrl,
+	type Language,
+} from "../i18n";
 
-const { title = "Clay Bali", noindex = false } = Astro.props;
+interface Props {
+	lang: Language;
+	/** Page name before " | Clay Bali"; omitted on the home page. */
+	title?: string;
+	description?: string;
+	noindex?: boolean;
+	/**
+	 * Path of this page without the language prefix ("/contact/").
+	 * null = the page has no language versions (404): no canonical, no hreflang,
+	 * and the EN / ID switcher leads to the home pages.
+	 */
+	pagePath?: string | null;
+}
+
+const { lang, title, description, noindex = false } = Astro.props;
+const t = translations[lang];
+
+const pagePath =
+	Astro.props.pagePath === undefined
+		? pagePathFromUrl(Astro.url.pathname, lang)
+		: Astro.props.pagePath;
+
+const fullTitle = title ? `${title} | ${t.metaSiteName}` : t.metaSiteName;
+
+const site = Astro.site ?? new URL("https://claybali.com");
+const absolute = (path: string) => new URL(path, site).href;
 ---
 
-<html lang="en">
+<html lang={lang}>
 
     <head>
 		<meta charset="UTF-8" />
@@ -19,8 +52,20 @@ const { title = "Clay Bali", noindex = false } = Astro.props;
 		<meta name="viewport" content="width=device-width" />
         <meta name="format-detection" content="telephone=no">
 		<meta name="generator" content={Astro.generator} />
-		{noindex && <meta name="robots" content="noindex, nofollow" />}
-		<title>{title}</title>
+		{noindex && <meta name="robots" content="noindex" />}
+		<title>{fullTitle}</title>
+		{description && <meta name="description" content={description} />}
+
+		{pagePath !== null && (
+			<>
+				<link rel="canonical" href={absolute(localizedPath(lang, pagePath))} />
+				{languageCodes.map((code) => (
+					<link rel="alternate" hreflang={code} href={absolute(localizedPath(code, pagePath))} />
+				))}
+				<link rel="alternate" hreflang="x-default" href={absolute(localizedPath(defaultLanguage, pagePath))} />
+			</>
+		)}
+
 		<!-- Umami Analytics (cookie-free), counts only the production domain -->
 		<script
 			is:inline
@@ -33,7 +78,7 @@ const { title = "Clay Bali", noindex = false } = Astro.props;
 
     <body id="top">
 
-        <Header />
+        <Header lang={lang} pagePath={pagePath} />
 
         <main>
 

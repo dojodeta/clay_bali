@@ -1,8 +1,16 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "../../layouts/Layout.astro";
+import { translations, languageCodes, type Language } from "../../i18n";
+
+export function getStaticPaths() {
+	return languageCodes.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const t = translations[lang];
 ---
 
-<Layout title="Philosophy | Clay Bali" noindex>
+<Layout lang={lang} title={t.headerPhilosophy} noindex>
 
     <section id="philosophy" class="philosophy">
 
@@ -26,7 +34,7 @@ import Layout from "../layouts/Layout.astro";
 
         <div class="hero__overlay"></div>
 
-        <h1 class="hero__logo" data-i18n="soon"></h1>
+        <h1 class="hero__logo">{t.soonTitle}</h1>
 
         <div class="container">
 
@@ -57,9 +65,9 @@ import Layout from "../layouts/Layout.astro";
                     </a>
                 </div>
 
-                <p class="hero__description" data-i18n="heroDescription"></p>
+                <p class="hero__description">{t.heroDescriptionLine1}<br />{t.heroDescriptionLine2}<br />{t.heroDescriptionLine3}</p>
 
-                <p class="hero__status" data-i18n="heroStatus"></p>
+                <p class="hero__status">{t.heroStatus}</p>
 
             </div>
 
@@ -284,5 +292,5 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <script>
-    import "../scripts/hero-video";
+    import "../../scripts/hero-video";
 </script>

@@ -1,13 +1,21 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "../../layouts/Layout.astro";
+import { translations, languageCodes, type Language } from "../../i18n";
 
 // Google Maps embed: the language is stored inside the `pb` string (!1s<lang>!2s<region>),
-// so there is one URL per site language. The script at the bottom of the page switches them.
-const mapSrc = (lang: "en" | "id") =>
+// so each language version of the page gets its own map URL.
+const mapSrc = (lang: Language) =>
     `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.0738321398426!2d115.26637889999999!3d-8.492202500000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd23d4c9956cd45%3A0x5308c06b4dc8e0fc!2sClay%20Restaurant!5e0!3m2!1s${lang}!2sid!4v1793618873312!5m2!1s${lang}!2sid`;
+
+export function getStaticPaths() {
+	return languageCodes.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const t = translations[lang];
 ---
 
-<Layout title="Contact | Clay Bali">
+<Layout lang={lang} title={t.headerContact} description={t.metaContactDescription}>
 
     <section class="contact">
 
@@ -17,7 +25,7 @@ const mapSrc = (lang: "en" | "id") =>
 
                 <div class="contact__header">
                     <img src="/contact_logo_clay.svg" alt="Clay" class="contact__logo">
-                    <h4 class="contact__slogan" data-i18n="contactTag"></h4>
+                    <h4 class="contact__slogan">{t.contactTag}</h4>
                 </div>
 
                 <div class="contact__grid">
@@ -25,7 +33,7 @@ const mapSrc = (lang: "en" | "id") =>
 
                     
                     <div class="contact__column contact__column--contacts">
-                        <h5 class="contact__title" data-i18n="contactContacts"></h5>
+                        <h5 class="contact__title">{t.contactContacts}</h5>
                         <div class="contact__item">
                             <h5>WhatsApp</h5>
                             <span>
@@ -37,7 +45,7 @@ const mapSrc = (lang: "en" | "id") =>
                             </span>
                         </div>
                         <div class="contact__item">
-                            <h5 data-i18n="contactAddress"></h5>
+                            <h5>{t.contactAddress}</h5>
                             <span>
                                 <a
                                 href="https://www.google.com/maps/dir/?api=1&destination=-8.4922025,115.2663789"
@@ -48,7 +56,7 @@ const mapSrc = (lang: "en" | "id") =>
                         </div>
                         
                         <div class="contact__item contact__desktop-only">
-                            <h5 data-i18n="contactSocialMedia"></h5>
+                            <h5>{t.contactSocialMedia}</h5>
                             <div class="contact__socials">
                                 <a 
                                 href="https://www.instagram.com/clay.bali"
@@ -71,18 +79,18 @@ const mapSrc = (lang: "en" | "id") =>
 
                     
                     <div class="contact__column contact__column--hours">
-                        <h5 class="contact__title" data-i18n="contactOpeningHours"></h5>
+                        <h5 class="contact__title">{t.contactOpeningHours}</h5>
                         <div class="contact__item">
-                            <h5 data-i18n="contactRestaurant"></h5>
-                            <span data-i18n="contactHours"></span>
+                            <h5>{t.contactRestaurant}</h5>
+                            <span>{t.contactHoursDays}<br />{t.contactHoursTime}</span>
                         </div>
                         <div class="contact__item">
-                            <h5 data-i18n="contactPrivateEvents"></h5>
-                            <span data-i18n="contactAvailableUponRequest"></span>
+                            <h5>{t.contactPrivateEvents}</h5>
+                            <span>{t.contactAvailableUponRequest}</span>
                         </div>
 
                         <div class="contact__item contact__desktop-only">
-                            <h5 data-i18n="contactDelivery"></h5>
+                            <h5>{t.contactDelivery}</h5>
                             <div class="contact__socials">
                                 <a href="https://gofood.link/a/UybCXco"
                                 class="contact__social"
@@ -104,11 +112,8 @@ const mapSrc = (lang: "en" | "id") =>
                     
                     <div class="contact__map">
                         <iframe
-                            id="contact-map"
-                            src={mapSrc("en")}
-                            data-src-en={mapSrc("en")}
-                            data-src-id={mapSrc("id")}
-                            title="Clay Restaurant on Google Maps"
+                            src={mapSrc(lang)}
+                            title={t.contactMapTitle}
                             allowfullscreen
                             loading="lazy"
                             referrerpolicy="strict-origin-when-cross-origin"
@@ -536,27 +541,3 @@ const mapSrc = (lang: "en" | "id") =>
 
 
 </style>
-
-<script>
-    // Keeps the map language in sync with the site language (EN / ID switcher in the Header).
-    const map = document.querySelector<HTMLIFrameElement>("#contact-map");
-
-    if (map) {
-        const syncMapLanguage = () => {
-            const src = document.documentElement.lang === "id"
-                ? map.dataset.srcId
-                : map.dataset.srcEn;
-
-            if (src && map.getAttribute("src") !== src) {
-                map.setAttribute("src", src);
-            }
-        };
-
-        syncMapLanguage();
-
-        new MutationObserver(syncMapLanguage).observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["lang"],
-        });
-    }
-</script>

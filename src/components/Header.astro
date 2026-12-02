@@ -1,7 +1,32 @@
 ---
-import { translations } from "../i18n";
+import {
+	translations,
+	languageCodes,
+	languages,
+	localizedPath,
+	type Language,
+} from "../i18n";
 
-const isHome = Astro.url.pathname === "/";
+interface Props {
+	lang: Language;
+	/** Page path without the language prefix; null on pages without language versions (404). */
+	pagePath: string | null;
+}
+
+const { lang, pagePath } = Astro.props;
+const t = translations[lang];
+
+const homeHref = localizedPath(lang);
+const isHome = pagePath === "/";
+
+// EN / ID switcher: the same page in the other language (home page when there is none).
+const switcher = languageCodes.map((code) => ({
+	code,
+	label: languages[code].label,
+	name: translations[code][languages[code].nameKey],
+	href: localizedPath(code, pagePath ?? "/"),
+	isCurrent: code === lang,
+}));
 ---
 
 <header class="header">
@@ -9,41 +34,52 @@ const isHome = Astro.url.pathname === "/";
 	<div class="container">
 		<nav class="header__nav">
 
-			<a href={isHome ? "#top" : "/"} class="header__nav-link" data-i18n="home">
-				{translations.en.home}
+			<a href={isHome ? "#top" : homeHref} class="header__nav-link" data-i18n="headerHome">
+				{t.headerHome}
 			</a>
 
-			<a href="/menu" class="header__nav-link" data-i18n="menu">
-				{translations.en.menu}
+			<a href={localizedPath(lang, "/menu/")} class="header__nav-link" data-i18n="headerMenu">
+				{t.headerMenu}
 			</a>
 
-			<a href="/contact" class="header__nav-link" data-i18n="contact">
-				{translations.en.contact}
+			<a href={localizedPath(lang, "/contact/")} class="header__nav-link" data-i18n="headerContact">
+				{t.headerContact}
 			</a>
 		</nav>
 
 		<div class="header__actions">
 			<div class="header__language">
-				<button type="button" data-language="en">EN</button>
-				<span>/</span>
-				<button type="button" data-language="id">ID</button>
+				{switcher.map((item, index) => (
+					<>
+						{index > 0 && <span>/</span>}
+						<a
+							href={item.href}
+							class:list={["language-link", { "is-active": item.isCurrent }]}
+							hreflang={item.code}
+							lang={item.code}
+							aria-label={item.name}
+							aria-current={item.isCurrent ? "page" : undefined}
+						>{item.label}</a>
+					</>
+				))}
 			</div>
 
 			<a
 				href="https://whatsapp.com/channel/0029Vb8ZEAN6rsQsDuyLeT1V"
 				class="header__book"
-				data-i18n="book"
+				data-i18n="headerBook"
 				target="_blank"
 				rel="noopener noreferrer"
 			>
-				{translations.en.book}
+				{t.headerBook}
 			</a>
 		</div>
 
 		<button
 			type="button"
 			class="burger-button"
-			aria-label="Open menu"
+			aria-label={t.headerOpenMenu}
+			data-i18n-aria-label="headerOpenMenu"
 			aria-expanded="false"
 		>
 			<span></span>
@@ -58,23 +94,33 @@ const isHome = Astro.url.pathname === "/";
 <div class="mobile-menu">
 
 	<div class="mobile-menu__language">
-		<button type="button" data-language="en">EN</button>
-		<span>/</span>
-		<button type="button" data-language="id">ID</button>
+		{switcher.map((item, index) => (
+			<>
+				{index > 0 && <span>/</span>}
+				<a
+					href={item.href}
+					class:list={["language-link", { "is-active": item.isCurrent }]}
+					hreflang={item.code}
+					lang={item.code}
+					aria-label={item.name}
+					aria-current={item.isCurrent ? "page" : undefined}
+				>{item.label}</a>
+			</>
+		))}
 	</div>
 
     <nav class="mobile-menu__nav">
 
-        <a href={isHome ? "#top" : "/"} class="mobile-menu__link" data-i18n="home">
-			{translations.en.home}
+        <a href={isHome ? "#top" : homeHref} class="mobile-menu__link" data-i18n="headerHome">
+			{t.headerHome}
 		</a>
 
-		<a href="/menu" class="mobile-menu__link" data-i18n="menu">
-			{translations.en.menu}
+		<a href={localizedPath(lang, "/menu/")} class="mobile-menu__link" data-i18n="headerMenu">
+			{t.headerMenu}
 		</a>
 
-		<a href="/contact" class="mobile-menu__link" data-i18n="contact">
-			{translations.en.contact}
+		<a href={localizedPath(lang, "/contact/")} class="mobile-menu__link" data-i18n="headerContact">
+			{t.headerContact}
 		</a>
 
     </nav>
@@ -139,7 +185,8 @@ const isHome = Astro.url.pathname === "/";
 		line-height: 1.1;
 	}
 
-	.header__language button {
+	.header__language a {
+		text-decoration: none;
 		padding: 0;
 		border: none;
 		background: transparent;
@@ -147,7 +194,7 @@ const isHome = Astro.url.pathname === "/";
 		cursor: pointer;
 	}
 
-	.header__language button.is-active {
+	.header__language a.is-active {
 		color: #FFF1D3;
 	}
 
@@ -230,7 +277,8 @@ const isHome = Astro.url.pathname === "/";
 		line-height: 1.1;
 	}
 
-	.mobile-menu__language button {
+	.mobile-menu__language a {
+		text-decoration: none;
 		padding: 0;
 		border: none;
 		background: transparent;
@@ -238,7 +286,7 @@ const isHome = Astro.url.pathname === "/";
 		cursor: pointer;
 	}
 
-	.mobile-menu__language button.is-active {
+	.mobile-menu__language a.is-active {
 		color: #FFF1D3;
 	}
 
@@ -332,49 +380,14 @@ const isHome = Astro.url.pathname === "/";
 </style>
 
 <script>
-	import { translations, type Language } from "../i18n";
-
-	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-language]");
-	const elements = document.querySelectorAll<HTMLElement>("[data-i18n]");
-
-	type TranslationKey = keyof typeof translations.en;
-
-	function setLanguage(language: Language) {
-		const translation = translations[language];
-
-		elements.forEach((element) => {
-			const key = element.dataset.i18n as TranslationKey;
-
-			if (translation[key]) {
-				element.innerHTML = translation[key];
-			}
-		});
-
-		document.documentElement.lang = language;
-
-		localStorage.setItem("language", language);
-
-		buttons.forEach((button) => {
-			button.classList.toggle(
-				"is-active",
-				button.dataset.language === language
-			);
-		});
-	}
-
-	const savedLanguage = localStorage.getItem("language");
-
-	const initialLanguage: Language =
-		savedLanguage === "id" ? "id" : "en";
-
-	setLanguage(initialLanguage);
-
-	buttons.forEach((button) => {
-		button.addEventListener("click", () => {
-			const language = button.dataset.language;
-
-			if (language === "en" || language === "id") {
-				setLanguage(language);
+	// EN / ID switcher: keep UTM and other query parameters when switching language,
+	// but not the #hash, so the page in the other language opens at the top.
+	document.querySelectorAll<HTMLAnchorElement>(".language-link").forEach((link) => {
+		link.addEventListener("click", () => {
+			if (window.location.search) {
+				const url = new URL(link.href);
+				url.search = window.location.search;
+				link.href = url.href;
 			}
 		});
 	});

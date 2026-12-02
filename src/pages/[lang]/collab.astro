@@ -1,13 +1,16 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { translations } from "../i18n";
+import Layout from "../../layouts/Layout.astro";
+import { translations, languageCodes, type Language } from "../../i18n";
 
-// English is rendered by default; the Header script swaps the text for the
-// saved language through the data-i18n attributes (same pattern as Header).
-const t = translations.en;
+export function getStaticPaths() {
+	return languageCodes.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const t = translations[lang];
 ---
 
-<Layout title="Gymnasium × Clay | Clay Bali" noindex>
+<Layout lang={lang} title="Gymnasium × Clay" noindex>
 
     <section class="collab">
 
@@ -33,18 +36,18 @@ const t = translations.en;
                     >
                 </div>
 
-                <h1 class="collab__title" data-i18n="collabTitle">{t.collabTitle}</h1>
+                <h1 class="collab__title">{t.collabTitle}</h1>
 
                 <div class="collab__offer">
                     <span class="collab__percent">15%</span>
-                    <span class="collab__off" data-i18n="collabOff">{t.collabOff}</span>
+                    <span class="collab__off">{t.collabOff}</span>
                 </div>
 
-                <p class="collab__text" data-i18n="collabText">{t.collabText}</p>
+                <p class="collab__text">{t.collabText}</p>
 
-                <p class="collab__show" data-i18n="collabShow">{t.collabShow}</p>
+                <p class="collab__show">{t.collabShow}</p>
 
-                <p class="collab__note" data-i18n="collabNote">{t.collabNote}</p>
+                <p class="collab__note">{t.collabNote}</p>
 
             </div>
 

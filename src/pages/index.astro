@@ -1,0 +1,7 @@
+---
+// Root "/": sends the visitor to /en/ or /id/ by browser language.
+// Keep this page: without it the build fails with MissingIndexForInternationalizationError.
+import LanguageRedirect from "../components/LanguageRedirect.astro";
+---
+
+<LanguageRedirect pagePath="/" />

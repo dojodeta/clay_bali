@@ -1,5 +1,11 @@
 ---
+import type { Translation } from "../i18n";
 
+interface Props {
+	t: Translation;
+}
+
+const { t } = Astro.props;
 ---
 
 <section class="hero" id="top">
@@ -62,9 +68,9 @@
                 </a>
             </div>
 
-            <p class="hero__description" data-i18n="heroDescription"></p>
+            <p class="hero__description">{t.heroDescriptionLine1}<br />{t.heroDescriptionLine2}<br />{t.heroDescriptionLine3}</p>
 
-            <p class="hero__status" data-i18n="heroStatus"></p>
+            <p class="hero__status">{t.heroStatus}</p>
 
         </div>
 

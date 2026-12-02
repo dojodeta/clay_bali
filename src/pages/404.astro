@@ -1,8 +1,13 @@
 ---
+// One 404 page for the whole site. It is built in English; the script below switches
+// the texts and the header links to Indonesian for /id/... addresses or an Indonesian browser.
 import Layout from "../layouts/Layout.astro";
+import { translations, defaultLanguage, languageCodes } from "../i18n";
+
+const t = translations[defaultLanguage];
 ---
 
-<Layout title="Page not found | Clay Bali" noindex>
+<Layout lang={defaultLanguage} title={t.notFoundTitle} pagePath={null} noindex>
 
     <section class="not-found">
 
@@ -10,13 +15,65 @@ import Layout from "../layouts/Layout.astro";
 
             <h1 class="not-found__code">404</h1>
 
-            <p class="not-found__text" data-i18n="notFoundText">Page not found</p>
+            <p class="not-found__text" data-i18n="notFoundText">{t.notFoundText}</p>
 
         </div>
 
     </section>
 
 </Layout>
+
+<script is:inline define:vars={{ translations, supported: languageCodes, fallbackLanguage: defaultLanguage }}>
+    var preferred = navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || ""];
+
+    var lang = fallbackLanguage;
+
+    // A wrong address inside a language (/id/...) keeps that language;
+    // otherwise the browser language decides.
+    var fromPath = location.pathname.split("/")[1];
+    if (supported.indexOf(fromPath) !== -1) preferred = [fromPath];
+
+    for (var i = 0; i < preferred.length; i++) {
+        var code = String(preferred[i]).slice(0, 2).toLowerCase();
+        if (supported.indexOf(code) !== -1) {
+            lang = code;
+            break;
+        }
+    }
+
+    if (lang !== fallbackLanguage) {
+        var t = translations[lang];
+
+        document.documentElement.lang = lang;
+        document.title = t.notFoundTitle + " | " + t.metaSiteName;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (element) {
+            var text = t[element.getAttribute("data-i18n")];
+            if (text) element.textContent = text;
+        });
+
+        document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
+            var text = t[element.getAttribute("data-i18n-aria-label")];
+            if (text) element.setAttribute("aria-label", text);
+        });
+
+        // Header links lead inside the visitor's language: /en/contact/ -> /id/contact/
+        document.querySelectorAll(".header__nav-link, .mobile-menu__link").forEach(function (link) {
+            var href = link.getAttribute("href") || "";
+            link.setAttribute("href", href.replace("/" + fallbackLanguage + "/", "/" + lang + "/"));
+        });
+
+        // EN / ID switcher: highlight the visitor's language
+        document.querySelectorAll(".language-link").forEach(function (link) {
+            var isCurrent = link.getAttribute("hreflang") === lang;
+            link.classList.toggle("is-active", isCurrent);
+            if (isCurrent) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+        });
+    }
+</script>
 
 <style is:global>
     html,
