@@ -4,7 +4,7 @@ import type en from "./en";
 export default {
 	// Meta (page titles and descriptions for search engines)
 	metaSiteName: "Clay Bali",
-	metaHomeDescription: "Clay — pengalaman bersantap khas Ubud, Bali. Dimasak di atas api kayu, hidangan untuk berbagi, ritual teh dan malam shisha yang santai. Buka setiap hari 17.00 – 22.00.",
+	metaHomeDescription: "Clay – pengalaman bersantap khas Ubud, Bali. Dimasak di atas api kayu, hidangan untuk berbagi, ritual teh dan malam shisha yang santai. Buka setiap hari 17.00 – 22.00.",
 	metaContactDescription: "Restoran Clay, Jl. Sri Wedari No.11, Ubud, Bali. Buka setiap hari 17.00 – 22.00. Hubungi kami lewat WhatsApp, pesan antar lewat GoFood atau Grab, atau lihat rute.",
 
 	// Header

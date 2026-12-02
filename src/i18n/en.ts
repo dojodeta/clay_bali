@@ -3,7 +3,7 @@
 export default {
 	// Meta (page titles and descriptions for search engines)
 	metaSiteName: "Clay Bali",
-	metaHomeDescription: "Clay — the handmade dining experience of Ubud, Bali. Cooked over wood fire, shared plates, tea rituals and slow shisha nights. Open daily 5:00 PM – 10:00 PM.",
+	metaHomeDescription: "Clay – the handmade dining experience of Ubud, Bali. Cooked over wood fire, shared plates, tea rituals and slow shisha nights. Open daily 5:00 PM – 10:00 PM.",
 	metaContactDescription: "Clay Restaurant, Jl. Sri Wedari No.11, Ubud, Bali. Open daily 5:00 PM – 10:00 PM. Message us on WhatsApp, order on GoFood or Grab, or get directions.",
 
 	// Header
