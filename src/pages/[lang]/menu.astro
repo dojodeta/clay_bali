@@ -1,5 +1,9 @@
 ---
+// Menu page: the dinner and dessert menus as a normal web page, without prices.
+// Dishes are in src/data/menu.ts.
 import Layout from "../../layouts/Layout.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { menuSections } from "../../data/menu";
 import { translations, languageCodes, type Language } from "../../i18n";
 
 export function getStaticPaths() {
@@ -10,287 +14,321 @@ const lang = Astro.params.lang as Language;
 const t = translations[lang];
 ---
 
-<Layout lang={lang} title={t.headerMenu} noindex>
-
-    <section id="menu" class="menu">
-
-        <video
-            class="hero__bg hero__bg--desktop"
-            data-hero-video="(min-width: 769px)"
-            muted loop playsinline preload="none"
-            poster="/video_hero_desktop_poster.webp">
-            <source src="/video_hero_desktop_clay.mp4" type="video/mp4">
-        </video>
-
-        <video
-            class="hero__bg hero__bg--mobile"
-            data-hero-video="(max-width: 768px)"
-            muted loop playsinline preload="none"
-            poster="/video_hero_mobile_poster.webp">
-            <source src="/video_hero_mobile_clay.mp4" type="video/mp4">
-        </video>
-
-        <div class="hero__overlay"></div>
-
-        <h1 class="hero__logo">{t.soonTitle}</h1>
-
-        <div class="container">
-
-            <div class="hero__bottom">
-
-                <div class="hero__socials">
-                    <a
-                    href="https://www.facebook.com/1508219889037831"
-                    aria-label="Facebook"
-                    target="_blank"
-                    rel="noopener noreferrer" 
-                    >
-                        <img src="/facebook_icon_clay.svg" alt="" />
-                    </a>
-
-                    <a 
-                    href="https://www.instagram.com/clay.bali" 
-                    aria-label="Instagram" 
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        <img src="/instagram_icon_clay.svg" alt="" />
-                    </a>
-
-                    <a 
-                    href="https://wa.me/message/YW2DQFFZ7CY7L1" 
-                    aria-label="WhatsApp" 
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        <img src="/whatsapp_icon_clay.svg" alt="" />
-                    </a>
-                </div>
-
-                <p class="hero__description">{t.heroDescriptionLine1}<br />{t.heroDescriptionLine2}<br />{t.heroDescriptionLine3}</p>
-
-                <p class="hero__status">{t.heroStatus}</p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <style>
-
-        .menu {
-            position: relative;
-            width: 100%;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        .hero__bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover; 
-            object-position: center; 
-            z-index: 1; 
-            pointer-events: none; 
-            -webkit-user-drag: none; 
-        }
-
-
-        .hero__logo{
-            font-size: 6.4rem;
-            text-align: center;
-            text-transform: uppercase;
-            color: #FFF1D3;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 3;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 140rem;
-            padding: 0 2rem;
-            margin: 0 auto;
-            position: relative;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            pointer-events: none;
-        }
-
-        .hero__bottom {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 4; 
-            pointer-events: auto;
-            padding-bottom: 10rem;
-            cursor: default; 
-        }
-
-        .hero__socials {
-            display: flex;
-            align-items: center;
-            gap: 3.6rem;
-        }
-
-        .hero__socials a {
-            display: block;
-            width: 2.4rem;
-            height: 2.4rem;
-            transition: transform 0.2s ease;
-        }
-
-        .hero__socials img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .hero__socials a:hover {
-            transform: translateY(-2px);
-        }
-
-        .hero__description {
-            color: #FFF1D3;
-            text-align: center;
-            line-height: 1.5;
-        }
-
-        .hero__status {
-            color: #FFF1D3;
-            text-align: right;
-            line-height: 1.5;
-        }
-
-        .hero__bg--mobile {
-            display: none;
-        }
-
-        .hero__overlay {
-            display: none;
-        }
-
-        @media (max-width: 1440px) {
-            
-            .hero__logo {
-                font-size: 6rem;
-            }
-
-            .hero .container {
-                padding: 0 5rem;
-            }
-
-            .hero__bottom {
-                padding-bottom: 5rem;
-            }
-
-            .hero__description {
-                font-size: 1.5rem;
-            }
-
-            .hero__status {
-                font-size: 1.5rem;
-            }
-
-        }
-
-        @media (max-width: 768px) {
-
-            .menu {
-                height: 100svh;
-            }
-
-            .hero__bg--desktop {
-                display: none;
-            }
-
-            .hero__bg--mobile {
-                display: block;
-            }
-
-            .hero__logo {
-                font-size: 6rem;
-        
-            }
-
-
-            .hero .container {
-                padding: 0 3rem;
-            }
-
-            .hero__bottom {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                padding-bottom: 4rem;
-                gap: 2.4rem;	 
-            }
-
-            .hero__socials {
-                gap: 2.6rem;
-            }
-
-            .hero__socials a {
-                width: 2.6rem;
-                height: 2.6rem;
-            }
-
-            .hero__socials a:hover {
-                transform: none;
-            }
-
-
-            .hero__description {
-                font-size: 1.3rem;
-            }
-
-            .hero__status {
-                text-align: center;
-                font-size: 1.3rem;
-            }
-
-            .hero__overlay {
-                display: block;
-                position: absolute;
-                inset: 0;
-                z-index: 2;
-                pointer-events: none;
-
-                background:
-                linear-gradient(
-                    to bottom,
-                    rgba(61, 20, 1, 1) 0%,
-                    rgba(0, 0, 0, 0) 40%
-                ),
-                linear-gradient(
-                    to top,
-                    rgba(61, 20, 1, 1) 0%,
-                    rgba(0, 0, 0, 0) 40%
-                );
-            }
-
-
-        }
-
-    </style>
+<Layout lang={lang} title={t.menuTitle} description={t.metaMenuDescription} footer>
 
     <style is:global>
-    html,
-    body {
-        background-color: #3D1401;
-    }
+        html,
+        body {
+            background-color: #131313;
+        }
     </style>
 
+    <section class="menu-hero">
+        <div class="page-container">
+            <p class="eyebrow">Clay · Ubud</p>
+            <h1 class="menu-hero__title">{t.menuTitle}</h1>
+            <p class="lead-text menu-hero__intro">{t.menuIntro}</p>
+        </div>
+    </section>
+
+    <nav class="menu-nav" aria-label={t.menuTitle}>
+        <div class="page-container">
+            <ul class="menu-nav__list">
+                {menuSections.map((section) => (
+                    <li><a href={`#${section.id}`}>{t[section.titleKey]}</a></li>
+                ))}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="menu-list">
+        <div class="page-container">
+
+            {menuSections.map((section) => (
+                <section class="menu-section" id={section.id}>
+                    <div class="menu-section__head">
+                        <h2>{t[section.titleKey]}</h2>
+                        {section.noteKey && <p>{t[section.noteKey]}</p>}
+                    </div>
+                    <div class="menu-section__items">
+                        {section.groups.map((group) => (
+                            <ul class="menu-group">
+                                {group.map((item) => (
+                                    <li class="menu-item">
+                                        <div class="menu-item__row">
+                                            <h3>{item.name}</h3>
+                                            <span class="menu-item__dots" aria-hidden="true"></span>
+                                        </div>
+                                        <p>{item.description}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        ))}
+                    </div>
+                </section>
+            ))}
+
+        </div>
+    </div>
+
+    <section class="menu-book">
+        <div class="page-container menu-book__inner reveal">
+            <h2 class="display-title">{t.menuBookTitle}</h2>
+            <p class="lead-text">{t.menuBookText}</p>
+            <WhatsAppButton t={t} place="menu" />
+        </div>
+    </section>
 
 </Layout>
 
 <script>
-    import "../../scripts/hero-video";
+    import "../../scripts/content";
 </script>
+
+<style>
+
+    .menu-hero {
+        padding: 20rem 0 8rem;
+        color: var(--clay-cream);
+        background:
+            radial-gradient(ellipse at 50% 120%, rgba(217, 115, 59, 0.16), transparent 60%),
+            #131313;
+    }
+
+    .menu-hero__title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12rem;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+        margin-bottom: 3.2rem;
+    }
+
+    .menu-hero__intro {
+        max-width: 60rem;
+    }
+
+    /* Section links stay on top while the guest scrolls the menu */
+    .menu-nav {
+        position: sticky;
+        top: var(--header-offset, 0px);
+        z-index: 50;
+        transition: top 0.3s ease;
+        background-color: rgba(19, 19, 19, 0.92);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--clay-line);
+        border-bottom: 1px solid var(--clay-line);
+    }
+
+    .menu-nav__list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 4rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .menu-nav__list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu-nav__list a {
+        display: block;
+        padding: 2rem 0;
+        white-space: nowrap;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--clay-cream-muted);
+        transition: color 0.3s ease;
+    }
+
+    .menu-nav__list a:hover {
+        color: var(--clay-cream);
+    }
+
+    .menu-list {
+        padding: 6rem 0 12rem;
+        color: var(--clay-cream);
+    }
+
+    .menu-section {
+        display: grid;
+        grid-template-columns: 1fr 2.4fr;
+        gap: 6rem;
+        padding: 8rem 0;
+        border-top: 1px solid var(--clay-line);
+        scroll-margin-top: 16rem;
+    }
+
+    /* The section tabs already draw a line above the first section */
+    .menu-section:first-child {
+        border-top: none;
+    }
+
+    .menu-section__head h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 4rem;
+        color: #FFFFFF;
+        margin-bottom: 1rem;
+    }
+
+    .menu-section__head p {
+        margin: 0;
+        font-style: italic;
+        color: var(--clay-cream-muted);
+    }
+
+    .menu-section__items {
+        display: flex;
+        flex-direction: column;
+        gap: 4.8rem;
+    }
+
+    .menu-group {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.2rem 6rem;
+    }
+
+    .menu-item__row {
+        display: flex;
+        align-items: baseline;
+        gap: 1.2rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .menu-item h3 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2rem;
+        color: #FFFFFF;
+    }
+
+    .menu-item__dots {
+        flex: 1;
+        min-width: 2rem;
+        border-bottom: 1px dotted rgba(255, 241, 211, 0.3);
+        transform: translateY(-0.4rem);
+    }
+
+    .menu-item p {
+        margin: 0;
+        line-height: 1.55;
+        color: var(--clay-cream-muted);
+    }
+
+    .menu-book {
+        padding: 14rem 0;
+        background:
+            linear-gradient(rgba(19, 19, 19, 0.72), rgba(19, 19, 19, 0.88)),
+            url("/images/table-top.webp") center / cover no-repeat;
+        color: var(--clay-cream);
+    }
+
+    .menu-book__inner {
+        max-width: 70rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.4rem;
+    }
+
+    .menu-book__inner .lead-text {
+        margin-bottom: 1.6rem;
+    }
+
+    @media (max-width: 1440px) {
+
+        .menu-hero {
+            padding-top: 16rem;
+        }
+
+        .menu-hero__title {
+            font-size: 9.6rem;
+        }
+
+        .menu-section {
+            gap: 4rem;
+            padding: 6rem 0;
+        }
+
+        .menu-section__head h2 {
+            font-size: 3.4rem;
+        }
+
+        .menu-group {
+            gap: 3rem 4rem;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .menu-hero {
+            padding: 14rem 0 5rem;
+        }
+
+        .menu-hero__title {
+            font-size: 6.4rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .menu-nav__list {
+            gap: 2.8rem;
+            margin: 0 -3rem;
+            padding: 0 3rem;
+        }
+
+        .menu-nav__list a {
+            padding: 1.6rem 0;
+            font-size: 1.2rem;
+        }
+
+        .menu-list {
+            padding: 2rem 0 8rem;
+        }
+
+        .menu-section {
+            grid-template-columns: 1fr;
+            gap: 3.2rem;
+            padding: 5rem 0;
+            scroll-margin-top: 13rem;
+        }
+
+        .menu-section__head h2 {
+            font-size: 3rem;
+        }
+
+        .menu-section__items {
+            gap: 3.6rem;
+        }
+
+        .menu-group {
+            grid-template-columns: 1fr;
+            gap: 2.4rem;
+        }
+
+        .menu-item h3 {
+            font-size: 1.8rem;
+        }
+
+        .menu-item p {
+            font-size: 1.4rem;
+        }
+
+        .menu-book {
+            padding: 9rem 0;
+        }
+
+    }
+
+</style>

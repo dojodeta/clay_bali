@@ -1,0 +1,116 @@
+---
+// Home: "The evening begins with bread" – the first hero dish of the brief.
+import Photo from "../Photo.astro";
+import SectionVideo from "../SectionVideo.astro";
+import type { Translation } from "../../i18n";
+
+interface Props {
+	t: Translation;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="section bread" id="bread">
+
+	<div class="page-container bread__grid">
+
+		<div class="bread__video media reveal">
+			<SectionVideo name="bread" />
+		</div>
+
+		<div class="bread__content">
+
+			<div class="bread__text reveal">
+				<p class="eyebrow">{t.breadEyebrow}</p>
+				<h2 class="display-title">{t.breadTitle}</h2>
+				<p class="lead-text">{t.breadText}</p>
+			</div>
+
+			<div class="bread__photo media reveal">
+				<Photo name="bread" alt={t.dishBreadName} sizes="(max-width: 768px) 100vw, 55vw" />
+			</div>
+
+		</div>
+
+	</div>
+
+</section>
+
+<style>
+
+	.bread {
+		background-color: var(--clay-dark);
+	}
+
+	.bread__grid {
+		display: grid;
+		grid-template-columns: 5fr 7fr;
+		gap: 8rem;
+		align-items: end;
+	}
+
+	.bread__video {
+		aspect-ratio: 3 / 4;
+		border-radius: 0.4rem;
+	}
+
+	.bread__content {
+		display: flex;
+		flex-direction: column;
+		gap: 8rem;
+	}
+
+	.bread__text .display-title {
+		margin-bottom: 3.2rem;
+	}
+
+	.bread__text .lead-text {
+		max-width: 56rem;
+	}
+
+	.bread__photo {
+		aspect-ratio: 3 / 2;
+		border-radius: 0.4rem;
+	}
+
+	@media (max-width: 1440px) {
+
+		.bread__grid {
+			gap: 5rem;
+		}
+
+		.bread__content {
+			gap: 5rem;
+		}
+
+	}
+
+	@media (max-width: 768px) {
+
+		.bread__grid {
+			grid-template-columns: 1fr;
+			gap: 4.8rem;
+		}
+
+		.bread__video {
+			order: 2;
+			aspect-ratio: 4 / 5;
+		}
+
+		.bread__content {
+			gap: 4.8rem;
+		}
+
+		.bread__text .display-title {
+			margin-bottom: 2.4rem;
+		}
+
+		/* On phones the block shows only the video */
+		.bread__photo {
+			display: none;
+		}
+
+	}
+
+</style>

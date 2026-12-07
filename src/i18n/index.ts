@@ -33,5 +33,14 @@ export function localizedPath(lang: Language, pagePath = "/"): string {
 }
 
 // Pages that search engines should index (they get hreflang and go to sitemap.xml).
-// Placeholders (Menu, Events, Philosophy) and Gymnasium stay out until they are filled.
-export const indexedPagePaths = ["/", "/contact/"];
+// The Events placeholder and Gymnasium stay out until they are filled.
+export const indexedPagePaths = ["/", "/menu/", "/story/", "/contact/"];
+
+// Restaurant contacts shared by all pages.
+export const whatsappNumber = "6285119349465";
+export const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=-8.4922025,115.2663789";
+
+/** WhatsApp chat with a ready booking message in the page language. */
+export function whatsappUrl(t: Translation): string {
+	return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t.whatsappPrefill)}`;
+}

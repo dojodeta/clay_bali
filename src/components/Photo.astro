@@ -1,0 +1,28 @@
+---
+// Photo from /public/images: every photo exists in two sizes, <name>.webp (large)
+// and <name>-sm.webp (small); the browser downloads the one that fits the screen.
+interface Props {
+	name: string;
+	alt: string;
+	/** "landscape" photos are 1600 / 800 px wide, "portrait" photos 1000 / 600 px. */
+	orientation?: "landscape" | "portrait";
+	/** How wide the photo is on the page, for the browser to pick a size. */
+	sizes?: string;
+	class?: string;
+	eager?: boolean;
+}
+
+const { name, alt, orientation = "landscape", sizes = "100vw", class: className, eager = false } = Astro.props;
+const [large, small] = orientation === "landscape" ? [1600, 800] : [1000, 600];
+---
+
+<img
+	src={`/images/${name}.webp`}
+	srcset={`/images/${name}-sm.webp ${small}w, /images/${name}.webp ${large}w`}
+	sizes={sizes}
+	alt={alt}
+	class={className}
+	loading={eager ? "eager" : "lazy"}
+	decoding="async"
+	draggable="false"
+/>

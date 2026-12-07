@@ -1,0 +1,91 @@
+---
+// Home: "Made in clay" – handmade clay plates, the way into the "Our story" page.
+import SectionVideo from "../SectionVideo.astro";
+import { localizedPath, type Language, type Translation } from "../../i18n";
+
+interface Props {
+	t: Translation;
+	lang: Language;
+}
+
+const { t, lang } = Astro.props;
+---
+
+<section class="section clay" id="clay">
+
+	<div class="page-container clay__grid">
+
+		<div class="clay__text reveal">
+			<p class="eyebrow">{t.clayEyebrow}</p>
+			<h2 class="display-title">{t.clayTitle}</h2>
+			<p class="lead-text">{t.clayText}</p>
+			<a href={localizedPath(lang, "/story/")} class="text-link">{t.ctaStory} <span aria-hidden="true">→</span></a>
+		</div>
+
+		<div class="clay__video media arch reveal">
+			<SectionVideo name="pottery" />
+		</div>
+
+	</div>
+
+</section>
+
+<style>
+
+	.clay {
+		background-color: var(--clay-dark);
+	}
+
+	.clay__grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10rem;
+		align-items: center;
+	}
+
+	.clay__text .display-title {
+		margin-bottom: 3.2rem;
+	}
+
+	.clay__text .lead-text {
+		max-width: 52rem;
+		margin-bottom: 4.8rem;
+	}
+
+	.clay__video {
+		aspect-ratio: 2 / 3;
+		width: 100%;
+		max-width: 48rem;
+		justify-self: center;
+	}
+
+	@media (max-width: 1440px) {
+
+		.clay__grid {
+			gap: 6rem;
+		}
+
+	}
+
+	@media (max-width: 768px) {
+
+		.clay__grid {
+			grid-template-columns: 1fr;
+			gap: 4.8rem;
+		}
+
+		.clay__text .display-title {
+			margin-bottom: 2.4rem;
+		}
+
+		.clay__text .lead-text {
+			margin-bottom: 3.6rem;
+		}
+
+		.clay__video {
+			aspect-ratio: 3 / 4;
+		}
+
+	}
+
+</style>

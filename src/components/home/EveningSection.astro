@@ -1,0 +1,123 @@
+---
+// Home: the atmosphere – "an evening you dress for".
+import Photo from "../Photo.astro";
+import type { Translation } from "../../i18n";
+
+interface Props {
+	t: Translation;
+}
+
+const { t } = Astro.props;
+
+const photos = ["evening-candles", "interior-arches", "guests", "interior-sofa"];
+---
+
+<section class="section evening" id="evening">
+
+	<div class="page-container">
+
+		<div class="evening__header reveal">
+			<p class="eyebrow">{t.eveningEyebrow}</p>
+			<h2 class="display-title">{t.eveningTitle}</h2>
+			<p class="lead-text">{t.eveningText}</p>
+		</div>
+
+		<div class="evening__gallery">
+			{photos.map((name) => (
+				<div class="evening__photo media reveal">
+					<Photo name={name} orientation="portrait" alt="" sizes="(max-width: 768px) 75vw, 25vw" />
+				</div>
+			))}
+		</div>
+
+	</div>
+
+</section>
+
+<style>
+
+	.evening {
+		background-color: var(--clay-dark);
+		overflow: hidden;
+	}
+
+	.evening__header {
+		max-width: 76rem;
+		margin: 0 auto 8rem;
+		text-align: center;
+	}
+
+	.evening__header .eyebrow::after {
+		content: "";
+		width: 3.2rem;
+		height: 1px;
+		background-color: currentColor;
+	}
+
+	.evening__header .display-title {
+		margin-bottom: 2.4rem;
+	}
+
+	.evening__gallery {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 2.4rem;
+		align-items: start;
+	}
+
+	.evening__photo {
+		aspect-ratio: 3 / 4;
+		border-radius: 0.4rem;
+	}
+
+	/* Staggered rhythm: the 2nd and 4th photos sit lower */
+	.evening__photo:nth-child(even) {
+		margin-top: 8rem;
+	}
+
+	@media (max-width: 1440px) {
+
+		.evening__header {
+			margin-bottom: 6rem;
+		}
+
+	}
+
+	@media (max-width: 768px) {
+
+		.evening__header {
+			margin-bottom: 4.8rem;
+			text-align: left;
+		}
+
+		.evening__header .eyebrow::after {
+			display: none;
+		}
+
+		/* Photos scroll sideways on a phone */
+		.evening__gallery {
+			display: flex;
+			gap: 1.6rem;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			margin: 0 -3rem;
+			padding: 0 3rem;
+			scrollbar-width: none;
+		}
+
+		.evening__gallery::-webkit-scrollbar {
+			display: none;
+		}
+
+		.evening__photo {
+			flex: 0 0 72%;
+			scroll-snap-align: center;
+		}
+
+		.evening__photo:nth-child(even) {
+			margin-top: 0;
+		}
+
+	}
+
+</style>

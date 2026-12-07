@@ -1,0 +1,19 @@
+---
+// Muted background video inside a section. Nothing is downloaded until the visitor
+// scrolls to it (see src/scripts/content.ts); until then the poster is shown.
+interface Props {
+	name: string;
+	class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<video
+	class={className}
+	data-section-video
+	muted loop playsinline preload="none"
+	poster={`/video/${name}-poster.webp`}
+	aria-hidden="true">
+	<source data-src={`/video/${name}.mp4`} type="video/mp4">
+</video>

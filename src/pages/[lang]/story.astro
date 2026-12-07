@@ -1,0 +1,296 @@
+---
+// "Our story" (was the Philosophy placeholder): the long text of the brief –
+// tagline, philosophy line, three fires, made in clay, the Silk Road, the evening.
+// A chef block is added after the new brand chef starts.
+import Layout from "../../layouts/Layout.astro";
+import Photo from "../../components/Photo.astro";
+import SectionVideo from "../../components/SectionVideo.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import { translations, languageCodes, localizedPath, type Language } from "../../i18n";
+
+export function getStaticPaths() {
+	return languageCodes.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Language;
+const t = translations[lang];
+
+type Chapter =
+	| { title: string; text: string; photo: string; orientation: "landscape" | "portrait"; video?: never }
+	| { title: string; text: string; video: string; photo?: never; orientation?: never };
+
+const chapters: Chapter[] = [
+	{ title: t.storyFireTitle, text: t.storyFireText, photo: "oven", orientation: "landscape" },
+	{ title: t.storyClayTitle, text: t.storyClayText, video: "pottery" },
+	{ title: t.storyRoadTitle, text: t.storyRoadText, photo: "table-dishes", orientation: "portrait" },
+	{ title: t.storyEveningTitle, text: t.storyEveningText, photo: "interior-arches", orientation: "portrait" },
+];
+---
+
+<Layout lang={lang} title={t.headerStory} description={t.metaStoryDescription} footer>
+
+    <style is:global>
+        html,
+        body {
+            background-color: #3D1401;
+        }
+    </style>
+
+    <section class="story-hero">
+        <div class="page-container story-hero__grid">
+
+            <div class="story-hero__text">
+                <p class="eyebrow">{t.headerStory}</p>
+                <h1 class="story-hero__title">{t.storyTagline}</h1>
+                <p class="story-hero__philosophy">{t.storyPhilosophy}</p>
+                <p class="lead-text">{t.storyIntro}</p>
+            </div>
+
+            <div class="story-hero__video media arch">
+                <SectionVideo name="kitchen" />
+            </div>
+
+        </div>
+    </section>
+
+    <div class="story-chapters">
+        <div class="page-container">
+            {chapters.map((chapter, index) => (
+                <article class:list={["chapter", { "chapter--reverse": index % 2 === 1 }]}>
+                    <div class="chapter__media media reveal">
+                        {chapter.video
+                            ? <SectionVideo name={chapter.video} />
+                            : <Photo name={chapter.photo} orientation={chapter.orientation} alt={chapter.title} sizes="(max-width: 768px) 100vw, 50vw" />}
+                    </div>
+                    <div class="chapter__text reveal">
+                        <span class="chapter__number">0{index + 1}</span>
+                        <h2 class="display-title">{chapter.title}</h2>
+                        <p class="lead-text">{chapter.text}</p>
+                    </div>
+                </article>
+            ))}
+        </div>
+    </div>
+
+    <section class="story-end">
+        <div class="page-container story-end__inner reveal">
+            <img src="/logo_clay.svg" alt="" class="story-end__logo" loading="lazy" />
+            <p class="story-end__tagline">{t.storyTagline}</p>
+            <div class="actions story-end__actions">
+                <WhatsAppButton t={t} place="story" />
+                <a href={localizedPath(lang, "/menu/")} class="text-link">{t.ctaMenu} <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </section>
+
+</Layout>
+
+<script>
+    import "../../scripts/content";
+</script>
+
+<style>
+
+    .story-hero {
+        padding: 18rem 0 12rem;
+        color: var(--clay-cream);
+        background:
+            radial-gradient(ellipse at 80% 40%, rgba(217, 115, 59, 0.18), transparent 55%),
+            var(--clay-brown);
+    }
+
+    .story-hero__grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 10rem;
+        align-items: center;
+    }
+
+    .story-hero__title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 8.8rem;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+        margin-bottom: 3.2rem;
+    }
+
+    .story-hero__philosophy {
+        margin: 0 0 4rem;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--clay-ember);
+    }
+
+    .story-hero__text .lead-text {
+        max-width: 56rem;
+    }
+
+    .story-hero__video {
+        aspect-ratio: 2 / 3;
+        width: 100%;
+        max-width: 48rem;
+        justify-self: center;
+    }
+
+    .story-chapters {
+        background-color: var(--clay-dark);
+        color: var(--clay-cream);
+        padding: 6rem 0;
+    }
+
+    .chapter {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10rem;
+        align-items: center;
+        padding: 8rem 0;
+    }
+
+    .chapter--reverse .chapter__media {
+        order: 2;
+    }
+
+    .chapter__media {
+        aspect-ratio: 4 / 5;
+        border-radius: 0.4rem;
+    }
+
+    .chapter__number {
+        display: block;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.3rem;
+        letter-spacing: 0.24em;
+        color: var(--clay-ember);
+        margin-bottom: 2.4rem;
+    }
+
+    .chapter__text .display-title {
+        margin-bottom: 3.2rem;
+    }
+
+    .chapter__text .lead-text {
+        max-width: 52rem;
+    }
+
+    .story-end {
+        padding: 14rem 0;
+        color: var(--clay-cream);
+        background:
+            radial-gradient(ellipse at 50% 100%, rgba(217, 115, 59, 0.2), transparent 60%),
+            var(--clay-brown);
+    }
+
+    .story-end__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .story-end__logo {
+        width: 18rem;
+        height: auto;
+        margin-bottom: 2.8rem;
+    }
+
+    .story-end__tagline {
+        margin: 0 0 5.6rem;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 500;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+    }
+
+    .story-end__actions {
+        justify-content: center;
+    }
+
+    @media (max-width: 1440px) {
+
+        .story-hero {
+            padding-top: 16rem;
+        }
+
+        .story-hero__grid,
+        .chapter {
+            gap: 6rem;
+        }
+
+        .story-hero__title {
+            font-size: 7rem;
+        }
+
+        .chapter {
+            padding: 6rem 0;
+        }
+
+    }
+
+    @media (max-width: 768px) {
+
+        .story-hero {
+            padding: 14rem 0 7rem;
+        }
+
+        .story-hero__grid {
+            grid-template-columns: 1fr;
+            gap: 4.8rem;
+        }
+
+        .story-hero__title {
+            font-size: 4.8rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .story-hero__philosophy {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .story-hero__video {
+            aspect-ratio: 3 / 4;
+        }
+
+        .story-chapters {
+            padding: 2rem 0;
+        }
+
+        .chapter {
+            grid-template-columns: 1fr;
+            gap: 3.6rem;
+            padding: 5rem 0;
+        }
+
+        .chapter--reverse .chapter__media {
+            order: 0;
+        }
+
+        .chapter__media {
+            aspect-ratio: 4 / 3;
+        }
+
+        .chapter__text .display-title {
+            margin-bottom: 2.4rem;
+        }
+
+        .story-end {
+            padding: 9rem 0;
+        }
+
+        .story-end__logo {
+            width: 13rem;
+        }
+
+        .story-end__tagline {
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+    }
+
+</style>

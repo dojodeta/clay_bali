@@ -1,0 +1,22 @@
+---
+// The main action of the site: a WhatsApp chat with a ready booking message.
+import { whatsappUrl, type Translation } from "../i18n";
+
+interface Props {
+	t: Translation;
+	/** Where the button is (for click statistics in Umami). */
+	place: string;
+	ghost?: boolean;
+}
+
+const { t, place, ghost = false } = Astro.props;
+---
+
+<a
+	href={whatsappUrl(t)}
+	class:list={["btn", { "btn--ghost": ghost }]}
+	target="_blank"
+	rel="noopener noreferrer"
+	data-umami-event="whatsapp-click"
+	data-umami-event-place={place}
+>{t.ctaWhatsApp}</a>

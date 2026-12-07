@@ -1,0 +1,174 @@
+---
+// Home: the main promise of the brief – food cooked over live fire, in clay (three fires).
+import Photo from "../Photo.astro";
+import SectionVideo from "../SectionVideo.astro";
+import type { Translation } from "../../i18n";
+
+interface Props {
+	t: Translation;
+}
+
+const { t } = Astro.props;
+
+const fires = [
+	{ photo: "oven", orientation: "landscape", title: t.fireOvenTitle, text: t.fireOvenText },
+	{ photo: "grill", orientation: "landscape", title: t.fireGrillTitle, text: t.fireGrillText },
+	{ photo: "open-kitchen", orientation: "portrait", title: t.fireKitchenTitle, text: t.fireKitchenText },
+] as const;
+---
+
+<section class="section fire" id="fire">
+
+	<div class="page-container fire__intro">
+
+		<div class="fire__text reveal">
+			<p class="eyebrow">{t.fireEyebrow}</p>
+			<h2 class="display-title">{t.fireTitle}</h2>
+			<p class="lead-text">{t.fireText}</p>
+		</div>
+
+		<div class="fire__video media reveal">
+			<SectionVideo name="fire" />
+		</div>
+
+	</div>
+
+	<div class="page-container">
+		<ul class="fire__cards">
+			{fires.map((fire, index) => (
+				<li class="fire__card reveal">
+					<div class="fire__card-media media">
+						<Photo
+							name={fire.photo}
+							orientation={fire.orientation}
+							alt={fire.title}
+							sizes="(max-width: 768px) 100vw, 33vw"
+						/>
+					</div>
+					<span class="fire__card-number">0{index + 1}</span>
+					<h3 class="fire__card-title">{fire.title}</h3>
+					<p class="fire__card-text">{fire.text}</p>
+				</li>
+			))}
+		</ul>
+	</div>
+
+</section>
+
+<style>
+
+	.fire {
+		background-color: var(--clay-dark);
+	}
+
+	.fire__intro {
+		display: grid;
+		grid-template-columns: 1.15fr 1fr;
+		gap: 10rem;
+		align-items: center;
+	}
+
+	.fire__text .display-title {
+		margin-bottom: 3.2rem;
+	}
+
+	.fire__text .lead-text {
+		max-width: 52rem;
+	}
+
+	.fire__video {
+		aspect-ratio: 4 / 5;
+		border-radius: 0.4rem;
+	}
+
+	.fire__cards {
+		list-style: none;
+		margin: 12rem 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 4rem;
+	}
+
+	.fire__card-media {
+		aspect-ratio: 4 / 5;
+		margin-bottom: 2.8rem;
+		border-radius: 0.4rem;
+	}
+
+	.fire__card-media img {
+		transition: transform 1.2s ease;
+	}
+
+	.fire__card:hover .fire__card-media img {
+		transform: scale(1.04);
+	}
+
+	.fire__card-number {
+		display: block;
+		font-family: 'Montserrat', sans-serif;
+		font-size: 1.2rem;
+		letter-spacing: 0.2em;
+		color: var(--clay-ember);
+		margin-bottom: 1.2rem;
+	}
+
+	.fire__card-title {
+		font-family: 'Montserrat', sans-serif;
+		font-size: 2.8rem;
+		color: #FFFFFF;
+		margin-bottom: 1.2rem;
+	}
+
+	.fire__card-text {
+		margin: 0;
+		line-height: 1.6;
+		color: var(--clay-cream-muted);
+	}
+
+	@media (max-width: 1440px) {
+
+		.fire__intro {
+			gap: 6rem;
+		}
+
+		.fire__cards {
+			margin-top: 9rem;
+			gap: 3rem;
+		}
+
+		.fire__card-title {
+			font-size: 2.4rem;
+		}
+
+	}
+
+	@media (max-width: 768px) {
+
+		.fire__intro {
+			grid-template-columns: 1fr;
+			gap: 4.8rem;
+		}
+
+		.fire__text .display-title {
+			margin-bottom: 2.4rem;
+		}
+
+		.fire__cards {
+			grid-template-columns: 1fr;
+			margin-top: 7rem;
+			gap: 5rem;
+		}
+
+		.fire__card-media {
+			aspect-ratio: 4 / 3;
+			margin-bottom: 2rem;
+		}
+
+		.fire__card-title {
+			font-size: 2.4rem;
+		}
+
+	}
+
+</style>

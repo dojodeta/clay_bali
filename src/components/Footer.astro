@@ -1,0 +1,183 @@
+---
+// Site footer for the content pages (Home, Menu, Our story).
+// The Contact page has its own small footer inside the page.
+import WhatsAppButton from "./WhatsAppButton.astro";
+import { translations, localizedPath, directionsUrl, type Language } from "../i18n";
+
+interface Props {
+	lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<footer class="site-footer">
+
+	<div class="page-container">
+
+		<div class="site-footer__top">
+
+			<div class="site-footer__brand">
+				<img src="/logo_clay.svg" alt="Clay" class="site-footer__logo" loading="lazy" />
+				<p>{t.heroDescriptorLine1} {t.heroDescriptorLine2} {t.heroDescriptorLine3}</p>
+			</div>
+
+			<div class="site-footer__column">
+				<h3>{t.contactAddress}</h3>
+				<a href={directionsUrl} target="_blank" rel="noopener noreferrer">Jl. Sri Wedari No.11, Ubud<br />Kabupaten Gianyar, Bali</a>
+			</div>
+
+			<div class="site-footer__column">
+				<h3>{t.contactOpeningHours}</h3>
+				<p>{t.footerHours}</p>
+			</div>
+
+			<div class="site-footer__column">
+				<h3>{t.contactContacts}</h3>
+				<a href="https://wa.me/6285119349465" target="_blank" rel="noopener noreferrer">+62 851 1934 9465</a>
+				<a href="https://www.instagram.com/clay.bali" target="_blank" rel="noopener noreferrer">Instagram</a>
+				<a href="https://www.facebook.com/1508219889037831" target="_blank" rel="noopener noreferrer">Facebook</a>
+			</div>
+
+		</div>
+
+		<div class="site-footer__cta">
+			<WhatsAppButton t={t} place="footer" />
+		</div>
+
+		<div class="site-footer__bottom">
+			<span>{t.footerRights}</span>
+			<nav class="site-footer__nav">
+				<a href={localizedPath(lang, "/menu/")}>{t.headerMenu}</a>
+				<a href={localizedPath(lang, "/story/")}>{t.headerStory}</a>
+				<a href={localizedPath(lang, "/contact/")}>{t.headerContact}</a>
+				<a href="#" data-cookie-settings>{t.cookieSettings}</a>
+			</nav>
+			<span>Designed by Dojotal</span>
+		</div>
+
+	</div>
+
+</footer>
+
+<style>
+
+	.site-footer {
+		background-color: #131313;
+		color: var(--clay-cream);
+		padding: 10rem 0 3rem;
+	}
+
+	.site-footer__top {
+		display: grid;
+		grid-template-columns: 1.6fr 1fr 1fr 1fr;
+		gap: 4rem;
+	}
+
+	.site-footer__logo {
+		width: 14rem;
+		height: auto;
+		margin-bottom: 2.4rem;
+	}
+
+	.site-footer__brand p {
+		max-width: 30rem;
+		margin: 0;
+		line-height: 1.6;
+		color: var(--clay-cream-muted);
+	}
+
+	.site-footer__column {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+	}
+
+	.site-footer__column h3 {
+		font-family: 'Montserrat', sans-serif;
+		font-size: 1.2rem;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--clay-ember);
+		margin-bottom: 1.2rem;
+	}
+
+	.site-footer__column p,
+	.site-footer__column a {
+		margin: 0;
+		line-height: 1.6;
+		color: var(--clay-cream-muted);
+		text-decoration: none;
+		transition: color 0.3s ease;
+	}
+
+	.site-footer__column a:hover,
+	.site-footer__nav a:hover {
+		color: var(--clay-cream);
+	}
+
+	.site-footer__cta {
+		margin: 8rem 0 6rem;
+	}
+
+	.site-footer__bottom {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 2rem;
+		padding-top: 3rem;
+		border-top: 1px solid var(--clay-line);
+		font-family: 'Montserrat', sans-serif;
+		font-size: 1.3rem;
+		color: rgba(255, 241, 211, 0.5);
+	}
+
+	.site-footer__nav {
+		display: flex;
+		gap: 3rem;
+	}
+
+	.site-footer__nav a {
+		color: rgba(255, 241, 211, 0.7);
+		text-decoration: none;
+		transition: color 0.3s ease;
+	}
+
+	@media (max-width: 1440px) {
+
+		.site-footer {
+			padding-top: 8rem;
+		}
+
+	}
+
+	@media (max-width: 768px) {
+
+		.site-footer {
+			padding: 7rem 0 3rem;
+		}
+
+		.site-footer__top {
+			grid-template-columns: 1fr;
+			gap: 4rem;
+		}
+
+		.site-footer__cta {
+			margin: 5rem 0 4rem;
+		}
+
+		.site-footer__bottom {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1.6rem;
+		}
+
+		.site-footer__nav {
+			gap: 2.4rem;
+		}
+
+	}
+
+</style>

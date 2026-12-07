@@ -1,0 +1,43 @@
+---
+// Google Analytics 4 with Google Consent Mode v2.
+// Until the guest presses "Accept" in the cookie banner, Google gets only
+// cookie-free signals (no _ga cookies). The choice is kept in localStorage
+// ("clay-consent": "granted" | "denied"); CookieBanner.astro updates it.
+// Data goes to Google only from the production domain, like Umami.
+const measurementId = "G-H1TDDFZVXF";
+---
+
+<script is:inline define:vars={{ measurementId }}>
+	window.dataLayer = window.dataLayer || [];
+	window.gtag = function () { window.dataLayer.push(arguments); };
+
+	var stored = null;
+	try { stored = localStorage.getItem("clay-consent"); } catch (error) {}
+	var state = stored === "granted" ? "granted" : "denied";
+
+	gtag("consent", "default", {
+		ad_storage: state,
+		ad_user_data: state,
+		ad_personalization: state,
+		analytics_storage: state,
+		wait_for_update: 500,
+	});
+
+	gtag("js", new Date());
+	gtag("config", measurementId);
+
+	if (/(^|\.)claybali\.com$/.test(location.hostname)) {
+		var script = document.createElement("script");
+		script.async = true;
+		script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+		document.head.appendChild(script);
+	}
+
+	// WhatsApp clicks go to Google as an event too (for Google Ads conversions)
+	document.addEventListener("click", function (event) {
+		var link = event.target.closest && event.target.closest('[data-umami-event="whatsapp-click"]');
+		if (link) {
+			gtag("event", "whatsapp_click", { place: link.getAttribute("data-umami-event-place") || "" });
+		}
+	});
+</script>

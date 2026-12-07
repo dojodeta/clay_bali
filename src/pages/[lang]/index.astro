@@ -1,6 +1,16 @@
 ---
+// Home. The first screen (Hero) stays as it was: full-screen video, logo in the centre.
+// Under it, in the order of the client brief: fire and cuisine → bread → dishes →
+// made in clay → the evening → where and how to book → good to know.
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
+import FireSection from "../../components/home/FireSection.astro";
+import BreadSection from "../../components/home/BreadSection.astro";
+import DishesSection from "../../components/home/DishesSection.astro";
+import ClaySection from "../../components/home/ClaySection.astro";
+import EveningSection from "../../components/home/EveningSection.astro";
+import VisitSection from "../../components/home/VisitSection.astro";
+import FaqSection from "../../components/home/FaqSection.astro";
 import { translations, languageCodes, type Language } from "../../i18n";
 
 export function getStaticPaths() {
@@ -11,7 +21,7 @@ const lang = Astro.params.lang as Language;
 const t = translations[lang];
 ---
 
-<Layout lang={lang} description={t.metaHomeDescription} restaurantSchema>
+<Layout lang={lang} description={t.metaHomeDescription} restaurantSchema footer>
 
     <style is:global>
         html,
@@ -21,5 +31,17 @@ const t = translations[lang];
     </style>
 
     <Hero t={t} />
-	
+
+    <FireSection t={t} />
+    <BreadSection t={t} />
+    <DishesSection t={t} lang={lang} />
+    <ClaySection t={t} lang={lang} />
+    <EveningSection t={t} />
+    <VisitSection t={t} />
+    <FaqSection t={t} />
+
 </Layout>
+
+<script>
+    import "../../scripts/content";
+</script>

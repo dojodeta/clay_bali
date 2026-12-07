@@ -1,0 +1,209 @@
+---
+// Home: hero dishes of the brief. Two leads (bread, Clay pilaf), then the supporting ones.
+// Mezze is shown as a photo only, without a caption (brief: "visual hero, not text").
+import Photo from "../Photo.astro";
+import { localizedPath, type Language, type Translation } from "../../i18n";
+
+interface Props {
+	t: Translation;
+	lang: Language;
+}
+
+const { t, lang } = Astro.props;
+---
+
+<section class="section dishes" id="dishes">
+
+	<div class="page-container">
+
+		<div class="dishes__header reveal">
+			<div>
+				<p class="eyebrow">{t.dishesEyebrow}</p>
+				<h2 class="display-title">{t.dishesTitle}</h2>
+			</div>
+			<a href={localizedPath(lang, "/menu/")} class="text-link">{t.ctaMenu} <span aria-hidden="true">→</span></a>
+		</div>
+
+		<div class="dishes__leads">
+
+			<article class="dish dish--lead reveal">
+				<div class="dish__media media">
+					<Photo name="bread-table" alt={t.dishBreadName} sizes="(max-width: 768px) 100vw, 50vw" />
+				</div>
+				<h3 class="dish__name">{t.dishBreadName}</h3>
+				<p class="dish__text">{t.dishBreadText}</p>
+			</article>
+
+			<article class="dish dish--lead reveal">
+				<div class="dish__media media">
+					<Photo name="pilaf" alt={t.dishPilafName} sizes="(max-width: 768px) 100vw, 50vw" />
+				</div>
+				<h3 class="dish__name">{t.dishPilafName}</h3>
+				<p class="dish__text">{t.dishPilafText}</p>
+			</article>
+
+		</div>
+
+		<div class="dishes__more">
+
+			<article class="dish reveal">
+				<div class="dish__media media">
+					<Photo name="clay-dish" alt={t.dishClayName} sizes="(max-width: 768px) 100vw, 33vw" />
+				</div>
+				<h3 class="dish__name">{t.dishClayName}</h3>
+				<p class="dish__text">{t.dishClayText}</p>
+			</article>
+
+			<div class="dish dish--photo reveal">
+				<div class="dish__media media">
+					<Photo name="mezze" alt={t.dishMezzeAlt} sizes="(max-width: 768px) 100vw, 33vw" />
+				</div>
+			</div>
+
+			<article class="dish reveal">
+				<div class="dish__media media">
+					<Photo name="chak-chak" alt={t.dishChakName} sizes="(max-width: 768px) 100vw, 33vw" />
+				</div>
+				<h3 class="dish__name">{t.dishChakName}</h3>
+				<p class="dish__text">{t.dishChakText}</p>
+			</article>
+
+		</div>
+
+	</div>
+
+</section>
+
+<style>
+
+	.dishes {
+		background-color: var(--clay-brown);
+	}
+
+	.dishes__header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: 4rem;
+		margin-bottom: 8rem;
+	}
+
+	.dishes__leads {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+	}
+
+	.dishes__more {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 4rem;
+		margin-top: 8rem;
+		align-items: start;
+	}
+
+	.dish__media {
+		aspect-ratio: 4 / 3;
+		margin-bottom: 2.4rem;
+		border-radius: 0.4rem;
+	}
+
+	.dish--lead .dish__media {
+		aspect-ratio: 5 / 4;
+	}
+
+	/* The mezze photo stands a little lower, like a photo in a magazine spread */
+	.dish--photo {
+		margin-top: 8rem;
+	}
+
+	.dish--photo .dish__media {
+		aspect-ratio: 4 / 5;
+		margin-bottom: 0;
+	}
+
+	.dish__media img {
+		transition: transform 1.2s ease;
+	}
+
+	.dish:hover .dish__media img {
+		transform: scale(1.04);
+	}
+
+	.dish__name {
+		font-family: 'Montserrat', sans-serif;
+		font-size: 2.6rem;
+		color: #FFFFFF;
+		margin-bottom: 0.8rem;
+	}
+
+	.dish--lead .dish__name {
+		font-size: 3.4rem;
+	}
+
+	.dish__text {
+		margin: 0;
+		line-height: 1.6;
+		color: var(--clay-cream-muted);
+	}
+
+	@media (max-width: 1440px) {
+
+		.dishes__header {
+			margin-bottom: 6rem;
+		}
+
+		.dishes__leads,
+		.dishes__more {
+			gap: 3rem;
+		}
+
+		.dishes__more {
+			margin-top: 6rem;
+		}
+
+		.dish--lead .dish__name {
+			font-size: 3rem;
+		}
+
+		.dish__name {
+			font-size: 2.4rem;
+		}
+
+	}
+
+	@media (max-width: 768px) {
+
+		.dishes__header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 3rem;
+			margin-bottom: 5rem;
+		}
+
+		.dishes__leads,
+		.dishes__more {
+			grid-template-columns: 1fr;
+			gap: 5rem;
+		}
+
+		.dishes__more {
+			margin-top: 5rem;
+		}
+
+		.dish--photo {
+			margin-top: 0;
+		}
+
+		.dish--photo .dish__media {
+			aspect-ratio: 4 / 3;
+		}
+
+		.dish--lead .dish__name,
+		.dish__name {
+			font-size: 2.6rem;
+		}
+
+	}
+
+</style>
