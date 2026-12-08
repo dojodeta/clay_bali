@@ -1,5 +1,5 @@
 ---
-import type { Translation } from "../i18n";
+import { whatsappUrl, type Translation } from "../i18n";
 
 interface Props {
 	t: Translation;
@@ -72,6 +72,16 @@ const { t } = Astro.props;
             </div>
 
             <p class="hero__description">{t.heroDescriptorLine1}<br />{t.heroDescriptorLine2}<br />{t.heroDescriptorLine3}</p>
+
+            <!-- Phones only: the header booking button moves here, in place of the description -->
+            <a
+                href={whatsappUrl(t)}
+                class="hero__book"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="whatsapp-click"
+                data-umami-event-place="hero"
+            >{t.heroBook}</a>
 
             <div class="hero__status">
                 <p>{t.heroStatus}</p>
@@ -218,6 +228,10 @@ const { t } = Astro.props;
 		margin: 0;
 	}
 
+	.hero__book {
+		display: none;
+	}
+
 	.hero__bg--mobile {
 		display: none;
 	}
@@ -287,6 +301,25 @@ const { t } = Astro.props;
 
 		.hero__socials {
 			gap: 2.6rem;
+		}
+
+		.hero__description {
+			display: none;
+		}
+
+		.hero__book {
+			display: inline-block;
+			padding: 1.3rem 2.6rem;
+			border: 1px solid rgba(255, 241, 211, 0.6);
+			border-radius: 10rem;
+			color: #FFF1D3;
+			font-family: 'Montserrat', sans-serif;
+			font-size: 1.3rem;
+			font-weight: 500;
+			letter-spacing: 0.12em;
+			line-height: 1.1;
+			text-transform: uppercase;
+			text-decoration: none;
 		}
 
 		.hero__socials a {

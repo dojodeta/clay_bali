@@ -17,7 +17,7 @@ export default {
 	headerPhilosophy: "Philosophy",
 	headerStory: "Our story",
 	headerContact: "Contact",
-	headerBook: "Message us",
+	headerBook: "Book a table",
 	headerOpenMenu: "Open menu",
 	headerLanguageEn: "English",
 	headerLanguageId: "Bahasa Indonesia",
@@ -36,6 +36,7 @@ export default {
 	heroDescriptorLine2: "Mediterranean and Middle Eastern,",
 	heroDescriptorLine3: "with a touch of the Silk Road",
 	heroStatus: "Ubud, Bali · Dinner from 5 PM",
+	heroBook: "Book a table",
 
 	// Home: three fires
 	fireEyebrow: "Three fires",

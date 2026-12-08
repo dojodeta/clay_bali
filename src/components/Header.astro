@@ -30,7 +30,7 @@ const switcher = languageCodes.map((code) => ({
 }));
 ---
 
-<header class="header">
+<header class:list={["header", { "header--home": isHome }]}>
 
 	<div class="container">
 		<nav class="header__nav">
@@ -366,6 +366,11 @@ const switcher = languageCodes.map((code) => ({
 
 		.header__language {
 			display: none;
+		}
+
+		/* Home on phones: the booking button sits in the hero; the header shows it again once it is fixed */
+		.header--home:not(.header--fixed) .header__book {
+			visibility: hidden;
 		}
 
 		.header__book {

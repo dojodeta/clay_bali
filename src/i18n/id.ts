@@ -16,7 +16,7 @@ export default {
 	headerPhilosophy: "Filosofi",
 	headerStory: "Kisah kami",
 	headerContact: "Kontak",
-	headerBook: "Hubungi kami",
+	headerBook: "Pesan meja",
 	headerOpenMenu: "Buka menu",
 	headerLanguageEn: "English",
 	headerLanguageId: "Bahasa Indonesia",
@@ -35,6 +35,7 @@ export default {
 	heroDescriptorLine2: "masakan Mediterania dan Timur Tengah,",
 	heroDescriptorLine3: "dengan sentuhan Jalur Sutra",
 	heroStatus: "Ubud, Bali · Makan malam mulai 17.00",
+	heroBook: "Pesan meja",
 
 	// Home: three fires
 	fireEyebrow: "Tiga api",
