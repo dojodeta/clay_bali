@@ -69,7 +69,7 @@ export const menuSections: MenuSection[] = [
 			[
 				{ name: "Half chicken", description: "crispy skin, garlic butter, tomato sauce, baby potatoes", price: "185" },
 				{ name: "Clay pilaf", description: "wagyu beef, basmati rice, carrot, chickpeas, golden raisins, tomato & onion salad", price: "195" },
-				{ name: "Baked salmon", description: "zucchini, spinach, mushrooms, garlic & cream", price: "205" },
+				{ name: "Wood roasted salmon", description: "zucchini, spinach, mushrooms, garlic & cream", price: "205" },
 				{ name: "Lamb chops & golden potatoes", description: "cooked in cast iron, pickled onion, fresh pepper salad", price: "245" },
 				{ name: "Slow braised beef", description: "buttery mash, beef jus, herbs", price: "275" },
 			],
