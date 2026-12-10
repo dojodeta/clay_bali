@@ -1,4 +1,4 @@
-// Clay menu, copied from dinner_menu_clay_v3.pdf and dessert_menu_clay_v2.pdf.
+// Clay menu, copied from dinner_menu_clay_v4.pdf and dessert_menu_clay_v3.pdf (same order).
 // Dish names and descriptions stay in English on every language version (as on the printed menu);
 // section titles are translated through the dictionaries.
 // Prices are in thousand rupiah. Groups split a section into blocks, as on the printed menu.
@@ -46,21 +46,14 @@ export const menuSections: MenuSection[] = [
 		titleKey: "menuSectionSmallPlates",
 		groups: [
 			[
-				{ name: "Pumpkin samsa", description: "wood oven pastry, sweet pumpkin, coriander", price: "55" },
 				{ name: "Beef samsa", description: "flaky wood oven pastry, onion, cumin, sesame", price: "75" },
+				{ name: "Wood fired mushrooms", description: "mushroom cream, mozzarella, noisette oil", price: "115" },
 			],
 			[
 				{ name: "Tabbouleh", description: "bulgur, cucumber, mint, parsley, lime", price: "75" },
-				{ name: "Charred vegetable salad", description: "eggplant, zucchini, peppers, herbs", price: "85" },
 				{ name: "Green salad", description: "baby romaine, asparagus, zucchini, honey mustard", price: "85" },
 				{ name: "Crispy eggplant salad", description: "tomato, cream cheese, basil oil, sesame", price: "95" },
-				{ name: "Caesar salad", description: "romaine lettuce, tomatoes, grilled chicken breast or king prawns", price: "135 / 165" },
 				{ name: "Clay salad", description: "burrata, heirloom tomatoes, basil, pine nuts", price: "165" },
-			],
-			[
-				{ name: "Wood fired mushrooms", description: "mushroom cream, mozzarella, noisette oil", price: "115" },
-				{ name: "Roasted bone marrow", description: "lemon & caper sauce, pickled onion, flatbread", price: "165" },
-				{ name: "Crispy lamb ribs", description: "pickled shallots, pomegranate", price: "195" },
 			],
 		],
 	},
@@ -71,9 +64,7 @@ export const menuSections: MenuSection[] = [
 			[
 				{ name: "Chicken thigh skewer", description: "paprika, flatbread, tomato sauce", price: "125" },
 				{ name: "Lamb kofta kebab", description: "hand minced, cumin, marinated onion, flatbread", price: "185" },
-				{ name: "Whole fish of the day", description: "mint yoghurt, pickled onion, grilled lemon", price: "185" },
 				{ name: "Wagyu beef skewer", description: "paprika, red onion, tomato sauce", price: "215" },
-				{ name: "Grilled king prawns", description: "garlic butter, parmesan, lime", price: "235" },
 			],
 			[
 				{ name: "Half chicken", description: "crispy skin, garlic butter, tomato sauce, baby potatoes", price: "185" },
@@ -89,11 +80,10 @@ export const menuSections: MenuSection[] = [
 		titleKey: "menuSectionDumplingsSoups",
 		groups: [
 			[
-				{ name: "Pumpkin manti", description: "steamed dumplings, sour cream & dill", price: "95" },
 				{ name: "Beef manti", description: "steamed dumplings, sour cream & dill", price: "115" },
+				{ name: "Pumpkin manti", description: "steamed dumplings, sour cream & dill", price: "95" },
 			],
 			[
-				{ name: "Chicken soup", description: "quail egg, homemade noodles", price: "95" },
 				{ name: "Red lentil soup", description: "sumac, lemon, crisp flatbread", price: "95" },
 				{ name: "Beef shurpa", description: "slow simmered broth, potato, chickpeas, clay bread", price: "155" },
 			],
@@ -105,7 +95,6 @@ export const menuSections: MenuSection[] = [
 		groups: [[
 			{ name: "Baby potatoes or french fries", description: "garlic, parmesan", price: "55" },
 			{ name: "Mashed potato", description: "butter & cream", price: "55" },
-			{ name: "Roasted broccoli", description: "parmesan", price: "65" },
 			{ name: "Grilled vegetables", description: "eggplant, peppers, tomato, zucchini", price: "65" },
 		]],
 	},
@@ -115,9 +104,6 @@ export const menuSections: MenuSection[] = [
 		groups: [[
 			{ name: "Honey cake", description: "eight layers, sour cream, raspberry, berry compote", price: "95" },
 			{ name: "Chak-chak", description: "crisp honey pastry, strawberry sauce", price: "75" },
-			{ name: "Pavlova", description: "crisp meringue, baileys, mascarpone cream, mango & passion fruit", price: "95" },
-			{ name: "Chocolate fondant", description: "dark chocolate, molten centre, vanilla ice cream, mixed berry compote", price: "95" },
-			{ name: "Tiramisu", description: "coffee soaked sponge, vanilla mascarpone", price: "95" },
 			{ name: "Saffron crème brûlée", description: "honey & vanilla custard, caramel crust", price: "95" },
 		]],
 	},

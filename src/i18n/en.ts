@@ -45,7 +45,7 @@ export default {
 	fireOvenTitle: "Wood-fire oven",
 	fireOvenText: "Two ovens of clay, fed with wood. Bread, pastry and dishes served in clay.",
 	fireGrillTitle: "Charcoal grill",
-	fireGrillText: "Laid in clay brick. Skewers, kofta and whole fish over glowing coals.",
+	fireGrillText: "Laid in clay brick. Chicken, lamb kofta and wagyu skewers over glowing coals.",
 	fireKitchenTitle: "Open kitchen",
 	fireKitchenText: "Nothing is hidden. The fire and the cooks are part of the room.",
 
@@ -92,7 +92,7 @@ export default {
 	faqChildrenQuestion: "Can I come with children?",
 	faqChildrenAnswer: "Families are welcome at an early dinner, before 7:30 PM.",
 	faqVeggieQuestion: "Are there vegetarian dishes?",
-	faqVeggieAnswer: "Yes. Bread, mezze, most salads, pumpkin samsa and pumpkin manti are meat-free.",
+	faqVeggieAnswer: "Yes. Bread, mezze, most salads, wood-fired mushrooms and pumpkin manti are meat-free.",
 	faqDeliveryQuestion: "Do you deliver?",
 	faqDeliveryAnswer: "Yes, through GoFood and Grab.",
 
@@ -127,7 +127,7 @@ export default {
 	storyPhilosophy: "Created from roots. Open to the world.",
 	storyIntro: "Clay is a wood-fire restaurant in Ubud. Mediterranean and Middle Eastern cooking, with a touch of the Silk Road – a rare combination in a town of Balinese, Italian and health-food kitchens.",
 	storyFireTitle: "Three fires",
-	storyFireText: "Two clay wood-fired ovens and a charcoal grill of clay brick. Bread, pastry, skewers and whole fish are cooked over wood and coal. The kitchen is open, so the fire is part of the room.",
+	storyFireText: "Two clay wood-fired ovens and a charcoal grill of clay brick. Bread, pastry and skewers are cooked over wood and coal. The kitchen is open, so the fire is part of the room.",
 	storyClayTitle: "Made in clay",
 	storyClayText: "Clay is where the name comes from. Our ovens are built of it, our grill is laid in clay brick, and the plates and bowls on your table are shaped by hand and fired in a kiln.",
 	storyRoadTitle: "Along the Silk Road",

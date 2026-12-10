@@ -44,7 +44,7 @@ export default {
 	fireOvenTitle: "Oven api kayu",
 	fireOvenText: "Dua oven tanah liat dengan kayu bakar. Roti, pastri dan hidangan yang disajikan dalam tanah liat.",
 	fireGrillTitle: "Panggangan arang",
-	fireGrillText: "Tersusun dari bata tanah liat. Sate, kofta dan ikan utuh di atas bara.",
+	fireGrillText: "Tersusun dari bata tanah liat. Sate ayam, kofta domba dan sate wagyu di atas bara.",
 	fireKitchenTitle: "Dapur terbuka",
 	fireKitchenText: "Tidak ada yang disembunyikan. Api dan para juru masak menjadi bagian dari ruangan.",
 
@@ -91,7 +91,7 @@ export default {
 	faqChildrenQuestion: "Boleh datang bersama anak-anak?",
 	faqChildrenAnswer: "Keluarga dipersilakan datang untuk makan malam lebih awal, sebelum 19.30.",
 	faqVeggieQuestion: "Apakah ada hidangan vegetarian?",
-	faqVeggieAnswer: "Ada. Roti, mezze, sebagian besar salad, samsa labu dan manti labu tanpa daging.",
+	faqVeggieAnswer: "Ada. Roti, mezze, sebagian besar salad, jamur panggang kayu bakar dan manti labu tanpa daging.",
 	faqDeliveryQuestion: "Apakah ada pesan antar?",
 	faqDeliveryAnswer: "Ada, lewat GoFood dan Grab.",
 
@@ -126,7 +126,7 @@ export default {
 	storyPhilosophy: "Created from roots. Open to the world.",
 	storyIntro: "Clay adalah restoran api kayu di Ubud. Masakan Mediterania dan Timur Tengah, dengan sentuhan Jalur Sutra – perpaduan yang jarang ditemui di kota yang didominasi dapur Bali, Italia dan makanan sehat.",
 	storyFireTitle: "Tiga api",
-	storyFireText: "Dua oven api kayu dari tanah liat dan panggangan arang dari bata tanah liat. Roti, pastri, sate dan ikan utuh dimasak di atas kayu dan arang. Dapurnya terbuka, sehingga api menjadi bagian dari ruangan.",
+	storyFireText: "Dua oven api kayu dari tanah liat dan panggangan arang dari bata tanah liat. Roti, pastri dan sate dimasak di atas kayu dan arang. Dapurnya terbuka, sehingga api menjadi bagian dari ruangan.",
 	storyClayTitle: "Dibuat dari tanah liat",
 	storyClayText: "Dari sinilah nama Clay berasal. Oven kami dibangun dari tanah liat, panggangan kami tersusun dari bata tanah liat, dan piring serta mangkuk di meja Anda dibentuk dengan tangan lalu dibakar di tungku.",
 	storyRoadTitle: "Menyusuri Jalur Sutra",
