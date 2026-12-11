@@ -35,6 +35,7 @@ export default {
 	heroDescriptorLine1: "Wood-fire restaurant,",
 	heroDescriptorLine2: "Mediterranean and Middle Eastern,",
 	heroDescriptorLine3: "with a touch of the Silk Road",
+	heroDescriptorShort: "Wood-fire restaurant",
 	heroStatus: "Ubud, Bali · Dinner from 5 PM",
 	heroBook: "Book a table",
 

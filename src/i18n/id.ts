@@ -34,6 +34,7 @@ export default {
 	heroDescriptorLine1: "Restoran api kayu,",
 	heroDescriptorLine2: "masakan Mediterania dan Timur Tengah,",
 	heroDescriptorLine3: "dengan sentuhan Jalur Sutra",
+	heroDescriptorShort: "Restoran api kayu",
 	heroStatus: "Ubud, Bali · Makan malam mulai 17.00",
 	heroBook: "Pesan meja",
 
