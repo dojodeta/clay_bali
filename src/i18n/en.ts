@@ -154,11 +154,12 @@ export default {
 	contactMapTitle: "Clay Restaurant on Google Maps",
 
 	// Collab (Gymnasium)
-	collabTitle: "A special offer for Gymnasium members",
-	collabOff: "off",
-	collabText: "As a Gymnasium member, enjoy a special discount at Clay Restaurant.",
-	collabShow: "Show this screen to your waiter",
-	collabNote: "Cannot be combined with other offers",
+	collabTitle: "Gymnasium members only",
+	collabOffer: "10% off",
+	collabDinner: "Dinner at Clay",
+	collabCard: "Fill in your card and present it to your server before payment to receive your discount.",
+	collabNoteLine1: "Valid for an active Gymnasium member. Dine‑in only.",
+	collabNoteLine2: "Not valid in conjunction with other offers.",
 
 	// 404
 	notFoundTitle: "Page not found",

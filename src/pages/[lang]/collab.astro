@@ -36,18 +36,19 @@ const t = translations[lang];
                     >
                 </div>
 
+                <span class="collab__divider" aria-hidden="true"></span>
+
+                <!-- Texts as on the Gymnasium flyer -->
                 <h1 class="collab__title">{t.collabTitle}</h1>
 
-                <div class="collab__offer">
-                    <span class="collab__percent">15%</span>
-                    <span class="collab__off">{t.collabOff}</span>
+                <div class="collab__deal">
+                    <p class="collab__offer">{t.collabOffer}</p>
+                    <p class="collab__dinner">{t.collabDinner}</p>
                 </div>
 
-                <p class="collab__text">{t.collabText}</p>
+                <p class="collab__card">{t.collabCard}</p>
 
-                <p class="collab__show">{t.collabShow}</p>
-
-                <p class="collab__note">{t.collabNote}</p>
+                <p class="collab__note"><span>{t.collabNoteLine1}</span> <span>{t.collabNoteLine2}</span></p>
 
             </div>
 
@@ -61,6 +62,15 @@ const t = translations[lang];
     html,
     body {
         background-color: #000;
+    }
+
+    /* Cinzel SemiBold, self-hosted, only for the "10% off" line (SIL Open Font License) */
+    @font-face {
+        font-display: swap;
+        font-family: 'Cinzel';
+        font-style: normal;
+        font-weight: 600;
+        src: url('/fonts/cinzel-latin-600.woff2') format('woff2');
     }
 </style>
 
@@ -130,84 +140,96 @@ const t = translations[lang];
         align-items: center;
         justify-content: center;
         gap: 2.4rem;
+        /* as tall as the logos, so the big × does not add space below them */
+        height: 3.6rem;
     }
 
     .collab__logo {
         display: block;
         width: auto;
-        height: 4.8rem;
+        height: 3.6rem;
     }
 
     .collab__cross {
         font-family: 'Montserrat', sans-serif;
-        font-size: 9.6rem;
+        font-size: 7.2rem;
         line-height: 1;
         color: var(--collab-accent);
     }
 
-    .collab__title {
-        max-width: 80rem;
-        margin-top: 4rem;
-        font-size: clamp(2.4rem, 6.4vw, 4.8rem);
-        line-height: 1.2;
-        text-transform: uppercase;
-        text-wrap: balance;
+    .collab__divider {
+        display: block;
+        width: 16rem;
+        height: 0.2rem;
+        margin-top: 3.2rem;
+        background-color: var(--collab-accent);
     }
 
-    .collab__offer {
+    .collab__title {
+        max-width: 80rem;
+        margin: 2.4rem 0 0;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #FFF1D3;
+        /* balances the trailing letter-spacing so the line stays centered */
+        padding-left: 0.24em;
+    }
+
+    .collab__deal {
         display: flex;
         flex-direction: column;
         align-items: center;
-        margin: 4rem 0;
-        padding: 3rem 5rem;
+        margin: 8.8rem 0 0;
+        padding: 3.2rem 5.6rem 3.6rem;
         border: 0.1rem solid rgba(255, 241, 211, 0.35);
     }
 
-    .collab__percent {
-        font-family: 'Montserrat', sans-serif;
-        font-size: clamp(9.6rem, 32vw, 16rem);
-        font-weight: 500;
-        line-height: 1;
-        letter-spacing: -0.02em;
-        color: #FFF1D3;
-    }
-
-    .collab__off {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 2.4rem;
-        font-weight: 500;
-        letter-spacing: 0.4em;
-        text-transform: uppercase;
-        color: #FFF1D3;
-        /* balances the trailing letter-spacing so the word stays centered */
-        padding-left: 0.4em;
-    }
-
-    .collab__text {
-        max-width: 44rem;
+    .collab__offer {
         margin: 0;
-        text-wrap: balance;
-        font-size: 1.8rem;
-        line-height: 1.6;
+        font-family: 'Cinzel', serif;
+        font-size: clamp(6.4rem, 16vw, 14rem);
+        font-weight: 600;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: #FFFFFF;
+    }
+
+    .collab__dinner {
+        margin: 0.4rem 0 0;
+        font-size: clamp(2.4rem, 4vw, 3.2rem);
+        line-height: 1.3;
         color: #FFF1D3;
     }
 
-    .collab__show {
-        margin: 5rem 0 0;
+    .collab__card {
+        max-width: 56rem;
+        margin: 9rem 0 0;
         text-wrap: balance;
         font-family: 'Montserrat', sans-serif;
-        font-size: 1.6rem;
-        font-weight: 600;
+        font-size: 1.5rem;
+        font-weight: 500;
+        line-height: 1.6;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        color: #fff;
+        color: #FFFFFF;
     }
 
     .collab__note {
-        margin: 1.2rem 0 0;
+        margin: 2rem 0 0;
         font-family: 'Montserrat', sans-serif;
         font-size: 1.4rem;
+        line-height: 1.6;
         color: #C4C4C4;
+    }
+
+    /* Two fixed lines, as on the card: the first always ends with "Dine-in only." */
+    .collab__note span {
+        display: block;
     }
 
     @media (max-width: 1440px) {
@@ -230,41 +252,60 @@ const t = translations[lang];
 
         .collab__brands {
             gap: 1rem;
+            height: 2.1rem;
         }
 
         .collab__logo {
-            height: 2.8rem;
+            height: 2.1rem;
         }
 
         .collab__cross {
-            font-size: 7.8rem;
+            font-size: 5.8rem;
+        }
+
+        .collab__divider {
+            width: 12rem;
+            margin-top: 2.4rem;
         }
 
         .collab__title {
-            margin-top: 3rem;
+            margin-top: 1.9rem;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            padding-left: 0.2em;
+        }
+
+        .collab__deal {
+            width: 100%;
+            margin-top: 6.5rem;
+            padding: 2.4rem 2rem 2.8rem;
         }
 
         .collab__offer {
-            width: 100%;
-            margin: 3rem 0;
-            padding: 2.4rem 3rem;
+            font-size: clamp(5.6rem, 17vw, 8rem);
         }
 
-        .collab__off {
+        .collab__dinner {
             font-size: 2rem;
         }
 
-        .collab__text {
-            font-size: 1.6rem;
-        }
-
-        .collab__show {
-            margin-top: 4rem;
-            font-size: 1.4rem;
+        .collab__card {
+            margin-top: 6.5rem;
+            font-size: 1.3rem;
         }
 
         .collab__note {
-            font-size: 1.2rem;
+            margin-top: 1.6rem;
+            font-size: min(1.3rem, 2.9vw);
+        }
+
+        /* English lines fit a phone screen; the longer Indonesian ones may wrap inside their line */
+        :global(html[lang="en"]) .collab__note span {
+            white-space: nowrap;
+        }
+
+        .collab__note span {
+            text-wrap: balance;
         }
 
     }

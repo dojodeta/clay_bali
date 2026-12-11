@@ -153,11 +153,12 @@ export default {
 	contactMapTitle: "Restoran Clay di Google Maps",
 
 	// Collab (Gymnasium)
-	collabTitle: "Penawaran spesial untuk member Gymnasium",
-	collabOff: "diskon",
-	collabText: "Sebagai member Gymnasium, nikmati diskon spesial di Restoran Clay.",
-	collabShow: "Tunjukkan layar ini kepada pelayan Anda",
-	collabNote: "Tidak dapat digabungkan dengan promo lainnya",
+	collabTitle: "Khusus member Gymnasium",
+	collabOffer: "10% off",
+	collabDinner: "Makan malam di Clay",
+	collabCard: "Isi kartu Anda dan tunjukkan kepada pelayan sebelum pembayaran untuk mendapatkan diskon.",
+	collabNoteLine1: "Berlaku untuk member aktif Gymnasium. Hanya untuk makan di tempat.",
+	collabNoteLine2: "Tidak dapat digabungkan dengan promo lainnya.",
 
 	// 404
 	notFoundTitle: "Halaman tidak ditemukan",
