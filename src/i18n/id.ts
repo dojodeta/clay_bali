@@ -8,6 +8,7 @@ export default {
 	metaContactDescription: "Restoran Clay, Jl. Sri Wedari No.11, Ubud, Bali. Buka setiap hari 17.00 – 22.00. Hubungi kami lewat WhatsApp, pesan antar lewat GoFood atau Grab, atau lihat rute.",
 	metaMenuDescription: "Menu makan malam Clay – roti dari oven api kayu, mezze, Clay pilaf, sate dari panggangan arang dan hidangan penutup. Restoran api kayu di Ubud, Bali.",
 	metaStoryDescription: "Clay – restoran api kayu di Ubud, Bali. Dua oven api kayu dari tanah liat, panggangan arang dari bata tanah liat dan dapur terbuka. Old soul, new form.",
+	metaCollabDescription: "Khusus member Gymnasium: diskon 10% untuk makan malam di Clay, restoran api kayu di Ubud, Bali. Hanya untuk makan di tempat.",
 
 	// Header
 	headerHome: "Beranda",

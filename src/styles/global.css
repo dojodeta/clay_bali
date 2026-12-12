@@ -269,3 +269,12 @@ h5 {
     }
 
 }
+
+/* Background videos: never show the browser play button (iOS shows it in Low Power Mode,
+   when autoplay is blocked). The poster stays instead, and the video starts on the first tap. */
+video::-webkit-media-controls,
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none;
+}

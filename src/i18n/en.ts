@@ -9,6 +9,7 @@ export default {
 	metaContactDescription: "Clay Restaurant, Jl. Sri Wedari No.11, Ubud, Bali. Open daily 5:00 PM – 10:00 PM. Message us on WhatsApp, order on GoFood or Grab, or get directions.",
 	metaMenuDescription: "Clay dinner menu – bread from the wood-fire oven, mezze, Clay pilaf, skewers from the charcoal grill and desserts. Wood-fire restaurant in Ubud, Bali.",
 	metaStoryDescription: "Clay – wood-fire restaurant in Ubud, Bali. Two clay wood-fired ovens, a charcoal grill of clay brick and an open kitchen. Old soul, new form.",
+	metaCollabDescription: "Gymnasium members only: 10% off dinner at Clay, wood-fire restaurant in Ubud, Bali. Dine-in only.",
 
 	// Header
 	headerHome: "Home",

@@ -10,7 +10,7 @@ const lang = Astro.params.lang as Language;
 const t = translations[lang];
 ---
 
-<Layout lang={lang} title="Gymnasium × Clay" noindex>
+<Layout lang={lang} title="Gymnasium × Clay" description={t.metaCollabDescription} ogImage="/og/clay-gymnasium.jpg" noindex>
 
     <section class="collab">
 
