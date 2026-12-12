@@ -35,7 +35,7 @@ interface Props {
 	ogImage?: string;
 }
 
-const { lang, title, description, noindex = false, restaurantSchema = false, footer = false, ogImage = "/og/clay.jpg" } = Astro.props;
+const { lang, title, description, noindex = false, restaurantSchema = false, footer = false, ogImage = "/og/clay.jpg?v=2" } = Astro.props;
 const t = translations[lang];
 
 const pagePath =
